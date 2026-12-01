@@ -43,7 +43,7 @@ y = 0
 hide_when_typing = true
 
 [scrolling]
-history = 100000
+history = 0
 multiplier = 3
 
 [selection]
@@ -53,21 +53,37 @@ semantic_escape_chars = ",│`|:\"' ()[]{}<>"
 [window]
 decorations = "Buttonless"
 dynamic_padding = true
-opacity = 0.995
+opacity = 1.0
 startup_mode = "SimpleFullscreen"
 option_as_alt = "Both" # | "OnlyRight" | "Both" | "None" # (macos only)
-
-[window.dimensions]
-columns = 80
-lines = 24
 
 [window.padding]
 x = 5
 y = 5
 
 [general]
-live_config_reload = true
+live_config_reload = false
 
 import = [
   "~/.config/alacritty/tokyo-night.toml"
 ]
+
+[[keyboard.bindings]]
+key = "H"
+mods = "Control|Shift"
+chars = "\u0001H"
+
+[[keyboard.bindings]]
+key = "J"
+mods = "Control|Shift"
+chars = "\u0001J"
+
+[[keyboard.bindings]]
+key = "K"
+mods = "Control|Shift"
+chars = "\u0001K"
+
+[[keyboard.bindings]]
+key = "L"
+mods = "Control|Shift"
+chars = "\u0001L"
