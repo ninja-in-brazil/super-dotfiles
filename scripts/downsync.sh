@@ -15,6 +15,10 @@ FILES=(
   "AGENTS.md"
   ".config/sheldon/plugins.toml"
   ".tmux.conf"
+  ".config/alacritty/alacritty.toml"
+  ".config/alacritty/tokyo-night.toml"
+  ".config/slk/config.toml"
+  ".config/slk/themes/tokyo-night-true.toml"
 )
 
 for rel in "${FILES[@]}"; do
