@@ -46,11 +46,13 @@ HOME_CONFIG_FILES=(".zshrc" ".tmux.conf" ".fzf.zsh")
 
 # Configuration files to install (.config directory)
 CONFIG_DIR_FILES=(
+    ".config/alacritty/alacritty.toml"
+    ".config/alacritty/tokyo-night.toml"
     ".config/bat/config"
-    ".config/ghostty/config"
     ".config/lsd/config.yaml"
     ".config/nvim/lua/plugins/nvim-tmux-navigation.lua"
     ".config/nvim/lua/plugins/which.lua"
+    ".hammerspoon/init.lua"
 )
 
 # Check if all config files exist in the project
@@ -82,6 +84,7 @@ for config_file in "${HOME_CONFIG_FILES[@]}"; do
     # Backup existing file if it exists
     if [[ -f "$HOME/$config_file" ]]; then
         BACKUP_FILE="$BACKUP_DIR/${config_file}.backup.$(date +%Y%m%d_%H%M%S)"
+        mkdir -p "$(dirname "$BACKUP_FILE")"
         print_status "Backing up existing $config_file to $BACKUP_FILE"
         cp "$HOME/$config_file" "$BACKUP_FILE"
         print_success "Backup created: $BACKUP_FILE"
@@ -106,6 +109,7 @@ for config_file in "${CONFIG_DIR_FILES[@]}"; do
     # Backup existing file if it exists
     if [[ -f "$HOME/$config_file" ]]; then
         BACKUP_FILE="$BACKUP_DIR/${config_file}.backup.$(date +%Y%m%d_%H%M%S)"
+        mkdir -p "$(dirname "$BACKUP_FILE")"
         print_status "Backing up existing $config_file to $BACKUP_FILE"
         cp "$HOME/$config_file" "$BACKUP_FILE"
         print_success "Backup created: $BACKUP_FILE"
@@ -144,12 +148,12 @@ for tool in "${TOOLS[@]}"; do
     fi
 done
 
-# Check for ghostty (terminal emulator)
-if command -v ghostty &> /dev/null; then
-    print_success "ghostty found"
+# Check for alacritty (terminal emulator)
+if command -v alacritty &> /dev/null || [[ -d "/Applications/Alacritty.app" ]]; then
+    print_success "alacritty found"
 else
-    print_warning "ghostty not found"
-    print_status "To install ghostty: brew install --cask ghostty"
+    print_warning "alacritty not found"
+    print_status "To install alacritty: brew install --cask alacritty"
 fi
 
 # Check for hammerspoon
@@ -158,7 +162,7 @@ if command -v hs &> /dev/null; then
 else
     print_warning "hammerspoon not found"
     print_status "To install hammerspoon: brew install --cask hammerspoon"
-    print_status "Note: Hammerspoon is required for Ghostty terminal toggle functionality"
+    print_status "Note: Hammerspoon is required for Alacritty terminal toggle functionality"
 fi
 
 # Check for antigen

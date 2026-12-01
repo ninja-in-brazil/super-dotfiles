@@ -146,20 +146,20 @@ The script will:
 - Check for required dependencies
 
 ### Hammerspoon Configuration
-For Ghostty terminal toggle functionality, install Hammerspoon via Homebrew and add the following script to your Hammerspoon configuration:
+For Alacritty terminal toggle functionality, install Hammerspoon via Homebrew. The installation script will install `.hammerspoon/init.lua` with the following configuration:
 
 ```lua
 hs.hotkey.bind({"ctrl"}, "`", function()
-  local ghostty = hs.application.find("Ghostty")  -- Capital G
-  if ghostty and ghostty:isFrontmost() then
-    ghostty:hide()
+  local alacritty = hs.application.find("Alacritty")
+  if alacritty and alacritty:isFrontmost() then
+    alacritty:hide()
   else
-    hs.application.launchOrFocus("Ghostty")
+    hs.application.launchOrFocus("Alacritty")
   end
 end)
 ```
 
-This enables `Ctrl+`` to toggle the Ghostty terminal window.
+This enables `Ctrl+`` to toggle the Alacritty terminal window.
 
 ## Updating
 
@@ -189,7 +189,7 @@ The configuration files work best with these tools installed:
 - nvm
 - tmux-mem-cpu-load
 - antigen
-- ghostty (terminal emulator)
+- alacritty (terminal emulator)
 
 ## Configuration Files
 
@@ -199,8 +199,10 @@ The configuration files work best with these tools installed:
 - `.fzf.zsh` - FZF configuration for zsh integration
 
 ### .config Directory
+- `.config/alacritty/alacritty.toml` - Alacritty terminal configuration
+- `.config/alacritty/tokyo-night.toml` - Alacritty Tokyo Night theme
+- `.hammerspoon/init.lua` - Hammerspoon configuration for toggling Alacritty
 - `.config/bat/config` - Bat (better cat) configuration
-- `.config/ghostty/config` - Ghostty terminal configuration
 - `.config/lsd/config.yaml` - LSD (better ls) configuration
 - `.config/nvim/lua/plugins/nvim-tmux-navigation.lua` - Neovim tmux navigation plugin
 - `.config/nvim/lua/plugins/which.lua` - Neovim which-key configuration
@@ -212,5 +214,5 @@ After installation or updates:
 - **tmux**: Run `tmux source-file ~/.tmux.conf` or restart tmux
 - **fzf**: Changes apply on next terminal session
 - **bat**: Changes apply immediately
-- **ghostty**: Restart Ghostty terminal
+- **alacritty**: Restart Alacritty terminal (or reload config automatically)
 - **lsd**: Changes apply immediately
