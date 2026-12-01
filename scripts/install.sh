@@ -132,10 +132,10 @@ else
 fi
 
 # Check for common tools
-TOOLS=("nvim" "tmux" "bat" "lsd" "fzf" "starship" "zoxide" "rbenv" "nvm" "tmux-mem-cpu-load" "zsh-autosuggestions")
+TOOLS=("nvim" "tmux" "bat" "lsd" "fzf" "zoxide" "rbenv" "nvm" "tmux-mem-cpu-load" "zsh-autosuggestions")
 
 # Tools that can be installed via Homebrew
-BREW_TOOLS=("nvim" "tmux" "bat" "lsd" "fzf" "starship" "zoxide" "rbenv" "nvm" "tmux-mem-cpu-load" "zsh-autosuggestions")
+BREW_TOOLS=("nvim" "tmux" "bat" "lsd" "fzf" "zoxide" "rbenv" "nvm" "tmux-mem-cpu-load" "zsh-autosuggestions")
 
 for tool in "${TOOLS[@]}"; do
     if command -v "$tool" &> /dev/null; then
@@ -147,6 +147,19 @@ for tool in "${TOOLS[@]}"; do
         fi
     fi
 done
+
+# Check for prmt (prompt)
+if command -v prmt &> /dev/null; then
+    print_success "prmt found"
+else
+    print_warning "prmt not found"
+    if command -v cargo &> /dev/null; then
+        print_status "Installing prmt via cargo..."
+        cargo install prmt
+    else
+        print_status "To install prmt: cargo install prmt"
+    fi
+fi
 
 # Check for alacritty (terminal emulator)
 if command -v alacritty &> /dev/null || [[ -d "/Applications/Alacritty.app" ]]; then

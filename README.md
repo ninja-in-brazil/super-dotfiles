@@ -183,7 +183,7 @@ The configuration files work best with these tools installed:
 - bat
 - lsd
 - fzf
-- starship
+- prmt
 - zoxide
 - rbenv
 - nvm
@@ -194,7 +194,7 @@ The configuration files work best with these tools installed:
 ## Configuration Files
 
 ### Home Directory
-- `.zshrc` - Zsh configuration with antigen, starship, zoxide, and various aliases
+- `.zshrc` - Zsh configuration with antigen, prmt, zoxide, and various aliases
 - `.tmux.conf` - Tmux configuration with custom keybindings and status bar
 - `.fzf.zsh` - FZF configuration for zsh integration
 

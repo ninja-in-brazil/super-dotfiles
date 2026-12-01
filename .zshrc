@@ -22,8 +22,9 @@ if command -v sheldon &>/dev/null; then
 fi
 
 # --- Prompt ---
-if command -v starship &>/dev/null; then
-  eval "$(starship init zsh)"
+if command -v prmt &>/dev/null; then
+  setopt PROMPT_SUBST
+  PROMPT='$(prmt --shell zsh --code $? "{path:cyan:s} {git:purple:s:on :} {ok:green}{fail:red} ")'
 fi
 
 # --- FZF ---
