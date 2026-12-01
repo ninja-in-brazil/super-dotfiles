@@ -216,3 +216,17 @@ After installation or updates:
 - **bat**: Changes apply immediately
 - **alacritty**: Restart Alacritty terminal (or reload config automatically)
 - **lsd**: Changes apply immediately
+
+## Downsync
+
+To copy live configuration changes from `$HOME` back into this repository (skipping `~/.zshrc.local` secrets):
+
+```bash
+# Preview changes
+./scripts/downsync.sh --dry-run
+
+# Sync files into the repo
+./scripts/downsync.sh
+```
+
+Edit the `FILES` array in `scripts/downsync.sh` to add or remove tracked paths (relative to `$HOME`).
