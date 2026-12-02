@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+DRY_RUN=false
+
+if [[ "${1:-}" == "--dry-run" || "${1:-}" == "-n" ]]; then
+  DRY_RUN=true
+fi
+
+# Add paths relative to $HOME to sync into the repository.
+# Never add .zshrc.local here (contains secrets).
+FILES=(
+  ".zshrc"
+  "AGENTS.md"
+  ".config/sheldon/plugins.toml"
+  ".tmux.conf"
+  ".config/alacritty/alacritty.toml"
+  ".config/alacritty/tokyo-night.toml"
+  ".config/slk/config.toml"
+  ".config/slk/themes/tokyo-night-true.toml"
+  ".config/helix/config.toml"
+)
+
+for rel in "${FILES[@]}"; do
+  src="$HOME/$rel"
+  dst="$REPO_ROOT/$rel"
+
+  if [[ ! -e "$src" ]]; then
+    echo "skip (missing): $src"
+    continue
+  fi
+
+  if [[ "$DRY_RUN" == true ]]; then
+    echo "[dry-run] $src -> $dst"
+  else
+    mkdir -p "$(dirname "$dst")"
+    cp -p "$src" "$dst"
+    echo "synced: $src -> $dst"
+  fi
+done
+
+if [[ "$DRY_RUN" == false ]]; then
+  echo ""
+  git -C "$REPO_ROOT" status -s
+fi

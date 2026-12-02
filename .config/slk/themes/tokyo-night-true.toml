@@ -1,0 +1,47 @@
+name = "Tokyo Night True"
+
+[colors]
+# Core semantic palette (canonical Tokyo Night "night")
+primary      = "#3D59A1" # Blue
+accent       = "#9ECE6A" # Green
+warning      = "#E0AF68" # Yellow
+error        = "#F7768E" # Red
+
+# Surfaces & text
+background   = "#1A1B26" # bg
+surface      = "#24283B" # bg_popup / storm
+surface_dark = "#16161E" # bg_dark
+text         = "#C0CAF5" # fg
+text_muted   = "#565F89" # comment
+border       = "#3B4261" # fg_gutter
+
+# Sidebar & workspace rail (darker than message pane, matching Tokyo Night sidebars)
+sidebar_background = "#16161E" # bg_dark
+sidebar_text       = "#A9B1D6" # fg_dark
+sidebar_text_muted = "#565F89" # comment
+rail_background    = "#0C0E14" # bg_dark1
+
+# Selection & search highlights
+search_highlight_bg    = "#3D59A1" # bg_search
+search_highlight_fg    = "#C0CAF5" # fg
+
+selection_background   = "#24283B" # subtle lift for active selection
+selection_foreground   = "#C0CAF5" # fg
+selection_bg_focused   = "#24283B" # active message pane
+selection_bg_unfocused = "#1F2335" # inactive message pane (barely lifted from #1A1B26)
+
+# Compose box
+compose_insert_bg = "#1F2335" # subtle lift for insert mode
+
+# Usernames, sidebar active pill & mention badges
+username            = "#7DCFFF" # Cyan
+sidebar_selected_bg = "#292E42" # bg_highlight
+sidebar_selected_fg = "#7AA2F7" # Blue
+mention_badge_bg    = "#F7768E" # Red
+mention_badge_fg    = "#1A1B26" # bg
+
+# @mentions targeting you
+self_mention_bg       = "#3D59A1" # bg_search
+self_mention_fg       = "#C0CAF5" # fg
+mention_highlight_bg  = "#292E42" # bg_highlight
+mention_highlight_bar = "#FF9E64" # Orange

@@ -1,0 +1,50 @@
+theme = "tokyonight"
+
+[editor]
+default-yank-register = "+"
+
+[keys.normal]
+"\uE000" = "jump_view_left"
+"\uE001" = "jump_view_down"
+"\uE002" = "jump_view_up"
+"\uE003" = "jump_view_right"
+
+# VIM Mods
+"0" = "goto_line_start"
+"$" = "goto_line_end"
+# "G" = "goto_file_end"
+"{" = ["goto_prev_paragraph", "collapse_selection"]
+"}" = ["goto_next_paragraph", "collapse_selection"]
+"%" = "match_brackets"
+D = ["extend_to_line_end", "delete_selection"]
+Y = ["extend_to_line_end", "yank_main_selection_to_clipboard", "collapse_selection"]
+
+# Line-wise dd and yy
+d = { d = ["extend_to_line_bounds", "delete_selection"] }
+y = { y = ["extend_to_line_bounds", "yank_main_selection_to_clipboard", "collapse_selection"] }
+
+# Paste without leaving the pasted text selected
+p = ["paste_after", "collapse_selection"]
+P = ["paste_before", "collapse_selection"]
+
+# Vim-style gcc commenting
+[keys.normal.g]
+c = { c = "toggle_comments" }
+
+[keys.select]
+"0" = "goto_line_start"
+"$" = "goto_line_end"
+"G" = "goto_file_end"
+"%" = "match_brackets"
+
+i = "select_textobject_inner"
+a = "select_textobject_around"
+
+# Vim-style gc commenting in select mode
+[keys.select.g]
+c = "toggle_comments"
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"

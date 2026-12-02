@@ -1,216 +1,239 @@
 # 🦸‍♂️ super-dotfiles
 
-A minimal, vim-optimized bootstrap for your macOS zsh and tmux setup. This repository provides a carefully curated foundation that you can customize and make your own.
+[![macOS](https://img.shields.io/badge/platform-macOS-16161e?style=flat-square&logo=apple&logoColor=c0caf5)](https://www.apple.com/macos/)
+[![Rust-Powered](https://img.shields.io/badge/stack-Rust--first-ff9e64?style=flat-square&logo=rust&logoColor=16161e)](https://www.rust-lang.org/)
+[![Helix](https://img.shields.io/badge/editor-Helix-7aa2f7?style=flat-square)](https://helix-editor.com/)
+[![tmux](https://img.shields.io/badge/multiplexer-tmux-9ece6a?style=flat-square)](https://github.com/tmux/tmux)
+[![Tokyo Night](https://img.shields.io/badge/theme-Tokyo%20Night-bb9af7?style=flat-square)](https://github.com/enkia/tokyo-night-vscode-theme)
 
-## Purpose
+**Make your Mac feel like a tuned instrument.**
 
-This repository is designed to help you bootstrap your own personalized zsh/tmux development environment on macOS. Rather than providing a comprehensive solution, it focuses on:
+`super-dotfiles` is an opinionated, Rust-first, modal macOS environment engineered for maximum responsiveness and zero bloat. Built and refined over the years around what actually works in daily engineering—stripping away sluggish Electron apps, brittle plugin managers, and window-juggling friction while continuously improving.
 
-- **Minimal, mnemonic aliases** - Easy to remember and type
-- **Vim-optimized workflow** - Consistent vim-style navigation across all tools
-- **Ergonomic key remappings** - Optimized for comfort and efficiency
-- **Customizable foundation** - Designed to be extended and personalized
+---
 
-The goal is to give you a solid starting point that you can build upon, not a one-size-fits-all solution.
+## Why `super-dotfiles`? (Death to Bloat)
 
-## Vim-Optimized Design
+Most dev setups accumulate layers of slow abstractions: Electron apps eating gigabytes of RAM, shell frameworks taking seconds to initialize, and editor configs held together by dozens of fragile plugins.
 
-Everything in this setup is designed with vim users in mind:
+This setup goes the opposite direction: **minimum bloat, maximum Rust, zero-lag modal control.**
 
-- **Neovim as the default editor** - All `vi`, `vim`, and `nv` aliases point to nvim
-- **Vim-style tmux navigation** - `Ctrl+H/J/K/L` for seamless pane/window navigation
-- **FZF integration** - File finding and history search with vim-like keybindings
-- **Consistent modal workflow** - Commands and shortcuts that feel natural to vim users
+| Layer | Traditional Bloat | Tuned Instrument (`super-dotfiles`) | Why It Wins |
+| :--- | :--- | :--- | :--- |
+| **Terminal** | Heavy, sluggish terminals | **[Alacritty](https://alacritty.org/)** *(Rust)* | GPU-accelerated, `Buttonless`, `SimpleFullscreen`, `history = 0` (scrollback delegated to `tmux`). |
+| **Editor** | Vim / Neovim plugin soup | **[Helix (`hx`)](https://helix-editor.com/)** *(Rust)* | Native tree-sitter & LSP out of the box, easy TOML customization, death of plugin bloat—with Vim muscle-memory bindings included. |
+| **Team Chat** | Slack Desktop *(Electron)* | **[`slk`](https://github.com/slk-cli/slk)** *(Rust)* | Native terminal Slack client. Keep your team comms inside `tmux` and kill massive Electron memory & CPU bloat. |
+| **Shell & Prompt** | Oh-My-Zsh / Antigen / Starship | **[`sheldon`](https://sheldon.cli.rs/) + [`prmt`](https://github.com/3v0k4/prmt) + [`mise`](https://mise.jdx.dev/)** *(Rust)* | Instant plugin loading, ultra-lightweight prompt, and unified polyglot version management (no `rbenv`/`nvm`/`pyenv`). |
+| **CLI Core** | `cat`, `ls`, `cd` | **[`bat`](https://github.com/sharkdp/bat), [`lsd`](https://github.com/lsd-rs/lsd), [`zoxide`](https://github.com/ajeetdsouza/zoxide)** *(Rust)* | Syntax-highlighted previews, icon-rich listings, and smart directory jumping. |
+| **Desktop Context** | Floating macOS windows & `Cmd+Tab` | **`Ctrl + `` + [`tmux`](https://github.com/tmux/tmux)** | Modal computer use: one keystroke summons your entire fullscreen workspace. |
 
-## Ergonomic Key Remappings
+---
 
-This setup includes several key remappings for better ergonomics:
+## Max DX: Modal Computer Use
 
-### Caps Lock → Control
-The most important remapping for comfort. With so many `Ctrl` key combinations in this setup, having Control on the home row makes everything more accessible.
+Traditional macOS window management forces you to hunt through overlapping windows, Spaces, and `Cmd+Tab` lists. `super-dotfiles` treats your terminal as a **modal operating environment**:
 
-### Tmux Prefix: Ctrl+B → Ctrl+A
-The standard tmux prefix (`Ctrl+B`) is remapped to `Ctrl+A` for easier reach and better compatibility with the Caps Lock → Control remapping.
+1. **Press `Ctrl + ``** from anywhere on macOS (powered by [Hammerspoon](https://www.hammerspoon.org/)).
+2. **Alacritty** snaps into a borderless, `SimpleFullscreen` workspace—or hides just as fast when you need macOS.
+3. **`tmux`** (`prefix Ctrl+A`, `escape-time 0`) becomes your real window manager: each project, repo, or context lives in its own clean session and windows.
+4. **Helix, `slk`, and `zsh` + `fzf`** all run inside the same zero-latency modal plane—coding, navigating files, and answering Slack without ever touching the mouse or leaving the keyboard.
 
-These remappings work together to create a more comfortable and efficient workflow, especially for the many tmux navigation shortcuts (`Ctrl+H/J/K/L`).
-
-## Shortcuts and Key Combinations
-
-### Zsh Aliases
-- `short` - Display zshrc content
-- `ae` - Edit zshrc with nvim
-- `ar` - Reload zshrc
-- `todo` - Open todos file in nvim
-- `cat` - Use bat instead of cat (no paging)
-- `la` - List all files with lsd
-- `cls` - Clear screen
-- `find_large_files` - Find and sort large files
-- `vi`, `vim`, `nv` - All open nvim
-- `gco` - Git checkout
-- `gcam` - Git commit all modified
-- `gpu` - Git push
-- `gs` - Git status
-- `tk` - Edit tmux config
-- `ta` - Attach to tmux session
-- `tko` - Kill tmux server
-- `mux` - Tmuxinator
-- `rshell` - Restart shell
-
-### Zsh Key Bindings
-- `Ctrl+R` - FZF history search (works in both insert and command mode)
-- `fbat` - FZF file selection with bat preview
-
-### Tmux Key Bindings
-- `Ctrl+A` - Prefix key (instead of Ctrl+B)
-- `Ctrl+A` (double tap) - Send prefix to application
-- `Ctrl+A` + `Ctrl+A` - Switch to last window
-- `v` or `Ctrl+V` - Split window vertically (50% width)
-- `s` or `Ctrl+S` - Split window horizontally (50% height)
-- `H`, `J`, `K`, `L` - Resize panes (5 units in respective directions)
-- `e` - Enable pane synchronization
-- `E` - Disable pane synchronization
-- `c` - Create new window in current directory
-- `r` - Reload tmux config
-- `Ctrl+D` - Detach client
-
-### Neovim Tmux Navigation
-- `Ctrl+H` - Navigate left (vim pane/tmux window)
-- `Ctrl+J` - Navigate down (vim pane/tmux window)
-- `Ctrl+K` - Navigate up (vim pane/tmux window)
-- `Ctrl+L` - Navigate right (vim pane/tmux window)
-- `Ctrl+\` - Navigate to previous (vim pane/tmux window)
-
-### FZF Configuration
-- `Ctrl+T` - File finder with bat preview
-- `Ctrl+R` - History search
-- `Ctrl+C` - Cancel fzf (cleared to do nothing)
-
-### FZF Options
-- Uses tmux popup layout
-- Reverse layout with top border
-- File preview with bat showing 3 lines above cursor
-
-## Setting Up Ergonomics
-
-### Remap Caps Lock to Control (macOS)
-This setup is designed around the Caps Lock → Control remapping. To get the full ergonomic benefits:
-
-- Open **System Settings** 
-- Go to **Keyboard** → **Keyboard Shortcuts**
-- Click **Modifier Keys...** (bottom right)
-- Select your keyboard from the dropdown
-- Change **Caps Lock** to **Control**
-- Click **OK**
-
-This remapping is essential for comfortable use of the many `Ctrl` key combinations, especially tmux navigation (`Ctrl+H/J/K/L`).
-
-### Customize to Your Preferences
-Remember, this is your setup. Feel free to:
-- Modify aliases to match your workflow
-- Adjust tmux keybindings to your liking
-- Add your own custom functions and shortcuts
-- Remove features you don't use
-
-The goal is to create a setup that feels natural and efficient for your specific needs.
-
-## Installation
-
-### 1. Install LazyVim (Recommended)
-For the best vim experience, install [LazyVim](https://www.lazyvim.org/installation) - a modern Neovim configuration that provides a solid foundation for vim users:
-
-```bash
-# Backup existing Neovim config
-mv ~/.config/nvim{,.bak}
-
-# Clone LazyVim starter
-git clone https://github.com/LazyVim/starter ~/.config/nvim
-
-# Remove .git folder to make it your own
-rm -rf ~/.config/nvim/.git
-
-# Start Neovim to complete setup
-nvim
+```mermaid
+flowchart LR
+    K["Caps Lock (Ctrl) + `"] -->|Hammerspoon Toggle| A["Alacritty (Buttonless Fullscreen)"]
+    A --> T["tmux (Prefix: Ctrl+A · escape-time 0)"]
+    T --> H["Helix (hx) — Code"]
+    T --> S["slk — Team Chat"]
+    T --> Z["zsh + fzf + prmt — Shell"]
 ```
 
-### 2. Install super-dotfiles
-Run the installation script to set up all configuration files:
+---
+
+## Helix Over Vim
+
+Vim and Neovim are legendary, but maintaining a fast, modern IDE experience in them often means babysitting dozens of plugins, Lua configs, and breaking updates.
+
+**Helix (`hx`)** gives you native Rust performance, built-in tree-sitter, and out-of-the-box LSP support in a single clean [`config.toml`](.config/helix/config.toml). To keep your hands happy, `vi`, `vim`, and `nv` are aliased to `hx`, and familiar Vim muscle-memory bindings (`0`, `$`, `{`, `}`, `%`, `D`, `Y`, `dd`, `yy`, `gcc`/`gc`, system clipboard `+`) are preconfigured.
+
+---
+
+## Everything in Tokyo Night
+
+A workspace you live in all day should look sharp. Every layer of the stack is unified under **Tokyo Night** so your eyes never fight mismatched palettes:
+
+- **Alacritty**: [`.config/alacritty/tokyo-night.toml`](.config/alacritty/tokyo-night.toml)
+- **Helix**: `theme = "tokyonight"` in [`.config/helix/config.toml`](.config/helix/config.toml)
+- **tmux**: Custom Tokyo Night status bar, active pane borders, and copy-mode highlights (`#16161e`, `#7aa2f7`, `#9ece6a`, `#3b4261`) in [`.tmux.conf`](.tmux.conf)
+- **fzf**: Matching Tokyo Night hex palette in [`.zshrc`](.zshrc)
+- **slk**: `theme = "Tokyo Night True"` via [`.config/slk/themes/tokyo-night-true.toml`](.config/slk/themes/tokyo-night-true.toml)
+
+---
+
+## Quick Start
+
+### 1. Remap Caps Lock → Control (macOS)
+This entire setup is built around having **Control** on the home row. Before anything else:
+
+1. Open **System Settings** → **Keyboard** → **Keyboard Shortcuts...**
+2. Click **Modifier Keys...** (bottom right)
+3. Select your keyboard and change **Caps Lock** to **Control**
+4. Click **OK**
+
+This single change makes `Ctrl + ``, `Ctrl + A` (tmux prefix), and `Ctrl + H/J/K/L` effortless.
+
+### 2. Install `super-dotfiles`
+Run the installation script to back up your existing configs and install the dotfiles:
 
 ```bash
 ./scripts/install.sh
 ```
 
 The script will:
-- Create a `~/.backups` directory if it doesn't exist
-- Backup existing configuration files to `~/.backups` with timestamps
+- Create `~/.backups` if it doesn't exist
+- Back up existing configuration files to `~/.backups` with timestamps
 - Install all configuration files to your home directory
 - Check for required dependencies
 
-### Hammerspoon Configuration
-For Ghostty terminal toggle functionality, install Hammerspoon via Homebrew and add the following script to your Hammerspoon configuration:
+If you modify `~/.config/sheldon/plugins.toml`, run `sheldon lock --update` to update the plugin lockfile.
+
+### 3. Enable `Ctrl + `` Terminal Toggle (Hammerspoon)
+Install [Hammerspoon](https://www.hammerspoon.org/) via Homebrew. `./scripts/install.sh` installs [`.hammerspoon/init.lua`](.hammerspoon/init.lua) with:
 
 ```lua
 hs.hotkey.bind({"ctrl"}, "`", function()
-  local ghostty = hs.application.find("Ghostty")  -- Capital G
-  if ghostty and ghostty:isFrontmost() then
-    ghostty:hide()
+  local alacritty = hs.application.find("Alacritty")
+  if alacritty and alacritty:isFrontmost() then
+    alacritty:hide()
   else
-    hs.application.launchOrFocus("Ghostty")
+    hs.application.launchOrFocus("Alacritty")
   end
 end)
 ```
 
-This enables `Ctrl+`` to toggle the Ghostty terminal window.
-
-## Updating
-
-To update your configuration files, simply run the installation script again:
+### 4. Updating & Downsync
+To pull updates from this repo into `$HOME` (with automatic timestamped backups):
 
 ```bash
 ./scripts/install.sh
 ```
 
-The script will automatically:
-- Create backups of any existing files before overwriting them
-- Install the latest versions from the project
-- Store all backups in `~/.backups` with timestamps
+To copy live configuration changes from `$HOME` back into this repository (skipping `~/.zshrc.local` secrets):
+
+```bash
+# Preview changes
+./scripts/downsync.sh --dry-run
+
+# Sync files into the repo
+./scripts/downsync.sh
+```
+
+Edit the `FILES` array in [`scripts/downsync.sh`](scripts/downsync.sh) to add or remove tracked paths (relative to `$HOME`).
+
+---
 
 ## Dependencies
 
-The configuration files work best with these tools installed:
-- Homebrew
-- nvim
-- tmux
-- bat
-- lsd
-- fzf
-- starship
-- zoxide
-- rbenv
-- nvm
-- tmux-mem-cpu-load
-- antigen
-- ghostty (terminal emulator)
+The configuration files work best with these tools installed (via Homebrew / Cargo):
+
+- [Homebrew](https://brew.sh/)
+- [Alacritty](https://alacritty.org/) — GPU-accelerated terminal emulator
+- [Helix (`hx`)](https://helix-editor.com/) — Modal text editor
+- [tmux](https://github.com/tmux/tmux) — Terminal multiplexer
+- [slk](https://github.com/slk-cli/slk) — Native Rust Slack TUI
+- [Hammerspoon](https://www.hammerspoon.org/) — macOS automation (`Ctrl + `` toggle)
+- [prmt](https://github.com/3v0k4/prmt) — Lightweight Rust Zsh prompt
+- [sheldon](https://sheldon.cli.rs/) — Fast Rust Zsh plugin manager
+- [mise](https://mise.jdx.dev/) — Polyglot version manager
+- [fzf](https://github.com/junegunn/fzf) — Fuzzy finder
+- [bat](https://github.com/sharkdp/bat) — `cat` clone with syntax highlighting
+- [lsd](https://github.com/lsd-rs/lsd) — Modern `ls` with icons
+- [zoxide](https://github.com/ajeetdsouza/zoxide) — Smarter `cd` command
+
+---
+
+## Shortcuts and Key Combinations
+
+### Zsh Aliases
+- `short` — Display `~/.zshrc` content
+- `ae` — Edit `~/.zshrc` with Helix (`hx`)
+- `ar` — Reload `~/.zshrc`
+- `cat` — Use `bat --paging=never` instead of `cat`
+- `la` — List all files with `lsd -al`
+- `cls` — Clear screen
+- `find_large_files` — Find and sort large files
+- `vi`, `vim`, `nv` — All open Helix (`hx`)
+- `gco` — `git checkout`
+- `gcam` — `git commit -am`
+- `gpu` — `git push`
+- `gs` — `git status`
+- `tk` — Edit `~/.tmux.conf` with Helix (`hx`)
+- `ta` — Attach to tmux session (`tmux a`)
+- `tko` — Kill tmux server (`tmux kill-server`)
+- `mux` — `tmuxinator`
+- `rshell` — Restart login shell (`exec $SHELL -l`)
+
+### Zsh Key Bindings
+- `Ctrl+R` — FZF history search (works in both insert and command mode)
+- `fbat` — FZF file selection with `bat` preview
+
+### Tmux Key Bindings
+- `Ctrl+A` — Prefix key (remapped from `Ctrl+B`)
+- `Ctrl+A` → `a` — Send prefix to inner application
+- `Ctrl+A` → `Ctrl+A` — Switch to last window
+- `v` or `Ctrl+V` — Split window vertically (50% width, in current path)
+- `s` or `Ctrl+S` — Split window horizontally (50% height, in current path)
+- `H`, `J`, `K`, `L` — Resize panes (5 units in respective directions)
+- `e` — Enable pane synchronization
+- `E` — Disable pane synchronization
+- `c` — Create new window in current directory
+- `Ctrl+D` — Detach client
+
+### Helix Configuration
+Helix ([`.config/helix/config.toml`](.config/helix/config.toml)) is configured with the `tokyonight` theme, system clipboard (`default-yank-register = "+"`), cursor shapes per mode, and Vim-style muscle-memory bindings:
+- `0` / `$` — Line start / line end
+- `{` / `}` — Previous / next paragraph
+- `%` — Match brackets
+- `D` / `Y` — Delete / yank to line end
+- `dd` / `yy` — Line-wise delete / yank
+- `p` / `P` — Paste without leaving pasted text selected
+- `gcc` (normal) / `gc` (select) — Toggle comments
+- `\uE000`–`\uE003` — Jump view left/down/up/right (mapped from `Ctrl+Shift+H/J/K/L` in Alacritty)
+
+### FZF Configuration & Options
+- `Ctrl+T` — File finder with `bat` preview (3 lines above cursor)
+- `Ctrl+R` — History search
+- `Ctrl+C` — Cancel fzf
+- Uses `--tmux --layout reverse --border top` with Tokyo Night colors
+
+---
 
 ## Configuration Files
 
 ### Home Directory
-- `.zshrc` - Zsh configuration with antigen, starship, zoxide, and various aliases
-- `.tmux.conf` - Tmux configuration with custom keybindings and status bar
-- `.fzf.zsh` - FZF configuration for zsh integration
+- [`.zshrc`](.zshrc) — Zsh configuration with `sheldon`, `mise`, `prmt`, `fzf`, and aliases
+- [`.tmux.conf`](.tmux.conf) — Tmux configuration with custom keybindings and Tokyo Night status bar
+- [`.fzf.zsh`](.fzf.zsh) — FZF configuration for zsh integration
+- [`AGENTS.md`](AGENTS.md) — Agent instructions for shell configuration boundaries (`~/.zshrc.local` is reserved for secrets and machine-specific overrides)
 
-### .config Directory
-- `.config/bat/config` - Bat (better cat) configuration
-- `.config/ghostty/config` - Ghostty terminal configuration
-- `.config/lsd/config.yaml` - LSD (better ls) configuration
-- `.config/nvim/lua/plugins/nvim-tmux-navigation.lua` - Neovim tmux navigation plugin
-- `.config/nvim/lua/plugins/which.lua` - Neovim which-key configuration
+### `.config` & `.hammerspoon` Directories
+- [`.config/alacritty/alacritty.toml`](.config/alacritty/alacritty.toml) — Alacritty terminal configuration (`SimpleFullscreen`, `Buttonless`)
+- [`.config/alacritty/tokyo-night.toml`](.config/alacritty/tokyo-night.toml) — Alacritty Tokyo Night theme
+- [`.config/helix/config.toml`](.config/helix/config.toml) — Helix editor configuration
+- [`.config/sheldon/plugins.toml`](.config/sheldon/plugins.toml) — Sheldon Zsh plugin configuration
+- [`.config/slk/config.toml`](.config/slk/config.toml) — Slk configuration
+- [`.config/slk/themes/tokyo-night-true.toml`](.config/slk/themes/tokyo-night-true.toml) — Slk Tokyo Night True theme
+- [`.hammerspoon/init.lua`](.hammerspoon/init.lua) — Hammerspoon configuration for `Ctrl + `` Alacritty toggle
+- [`.config/bat/config`](.config/bat/config) — Bat configuration
+- [`.config/lsd/config.yaml`](.config/lsd/config.yaml) — LSD configuration
+
+---
 
 ## Applying Changes
 
 After installation or updates:
-- **zsh**: Run `source ~/.zshrc` or restart your terminal
+- **zsh**: Run `source ~/.zshrc` (or `ar`) or restart your terminal
 - **tmux**: Run `tmux source-file ~/.tmux.conf` or restart tmux
+- **helix**: Changes apply on next `hx` launch (or `:config-reload`)
 - **fzf**: Changes apply on next terminal session
-- **bat**: Changes apply immediately
-- **ghostty**: Restart Ghostty terminal
-- **lsd**: Changes apply immediately
+- **bat / lsd**: Changes apply immediately
+- **alacritty**: Restart Alacritty terminal (live reload is disabled for speed)
