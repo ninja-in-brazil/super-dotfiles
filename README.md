@@ -24,7 +24,7 @@ This setup goes the opposite direction: **minimum bloat, maximum Rust, zero-lag 
 | **Editor** | Vim / Neovim plugin soup | **[Helix (`hx`)](https://helix-editor.com/)** *(Rust)* | Native tree-sitter & LSP out of the box, easy TOML customization, death of plugin bloat—with Vim muscle-memory bindings included. |
 | **Team Chat** | Slack Desktop *(Electron)* | **[`slk`](https://github.com/slk-cli/slk)** *(Rust)* | Native terminal Slack client. Keep your team comms inside `tmux` and kill massive Electron memory & CPU bloat. |
 | **Shell & Prompt** | Oh-My-Zsh / Antigen / Starship | **[`sheldon`](https://sheldon.cli.rs/) + [`prmt`](https://github.com/3v0k4/prmt) + [`mise`](https://mise.jdx.dev/)** *(Rust)* | Instant plugin loading, ultra-lightweight prompt, and unified polyglot version management (no `rbenv`/`nvm`/`pyenv`). |
-| **CLI Core** | `cat`, `ls`, `cd` | **[`bat`](https://github.com/sharkdp/bat), [`lsd`](https://github.com/lsd-rs/lsd), [`zoxide`](https://github.com/ajeetdsouza/zoxide)** *(Rust)* | Syntax-highlighted previews, icon-rich listings, and smart directory jumping. |
+| **CLI Core** | `cat`, `ls` | **[`bat`](https://github.com/sharkdp/bat), [`lsd`](https://github.com/lsd-rs/lsd)** *(Rust)* | Syntax-highlighted previews and icon-rich listings. |
 | **Desktop Context** | Floating macOS windows & `Cmd+Tab` | **Ctrl + ` + [tmux](https://github.com/tmux/tmux)** | Modal computer use: one keystroke summons your entire fullscreen workspace. |
 
 ---
@@ -147,7 +147,6 @@ The configuration files work best with these tools installed (via Homebrew / Car
 - [fzf](https://github.com/junegunn/fzf) — Fuzzy finder
 - [bat](https://github.com/sharkdp/bat) — `cat` clone with syntax highlighting
 - [lsd](https://github.com/lsd-rs/lsd) — Modern `ls` with icons
-- [zoxide](https://github.com/ajeetdsouza/zoxide) — Smarter `cd` command
 
 ---
 
