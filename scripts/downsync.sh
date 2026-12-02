@@ -11,15 +11,16 @@ fi
 # Add paths relative to $HOME to sync into the repository.
 # Never add .zshrc.local here (contains secrets).
 FILES=(
-  ".zshrc"
+  ".config/fish/config.fish"
   "AGENTS.md"
-  ".config/sheldon/plugins.toml"
   ".tmux.conf"
   ".config/alacritty/alacritty.toml"
   ".config/alacritty/tokyo-night.toml"
   ".config/slk/config.toml"
   ".config/slk/themes/tokyo-night-true.toml"
   ".config/helix/config.toml"
+  ".config/lsd/colors.yaml"
+  ".config/lsd/config.yaml"
 )
 
 for rel in "${FILES[@]}"; do

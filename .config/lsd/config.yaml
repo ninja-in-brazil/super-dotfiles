@@ -10,3 +10,6 @@ icons:
 size: short
 sorting:
   dir-grouping: first
+color:
+  when: auto
+  theme: custom

@@ -1,0 +1,39 @@
+# Tokyo Night (Night) color theme for lsd
+user: "#7aa2f7"
+group: "#7dcfff"
+permission:
+  read: "#9ece6a"
+  write: "#e0af68"
+  exec: "#f7768e"
+  exec-sticky: "#bb9af7"
+  no-access: "#565f89"
+  octal: "#7dcfff"
+  acl: "#7dcfff"
+  context: "#7dcfff"
+date:
+  hour-old: "#7dcfff"
+  day-old: "#7aa2f7"
+  older: "#565f89"
+size:
+  none: "#565f89"
+  small: "#9ece6a"
+  medium: "#e0af68"
+  large: "#f7768e"
+inode:
+  valid: "#bb9af7"
+  invalid: "#565f89"
+links:
+  valid: "#bb9af7"
+  invalid: "#565f89"
+tree-edge: "#565f89"
+git-status:
+  default: "#c0caf5"
+  unmodified: "#565f89"
+  ignored: "#565f89"
+  new-in-index: "#9ece6a"
+  new-in-workdir: "#9ece6a"
+  typechange: "#e0af68"
+  deleted: "#f7768e"
+  renamed: "#7dcfff"
+  modified: "#e0af68"
+  conflicted: "#f7768e"

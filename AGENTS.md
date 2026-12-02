@@ -1,18 +1,17 @@
-# Shell Configuration (`~/.zshrc`) — Agent Instructions
+# Shell Configuration (`~/.config/fish/config.fish`) — Agent Instructions
 
 ## File Roles & Boundaries
 
-- **`~/.zshrc.pre`** (optional pre-init): Sourced before main `~/.zshrc` initialization (e.g., early `HOMEBREW_PREFIX`, `PATH` overrides, or environment setup needed before `mise`/`sheldon`/`compinit`). Agents may inspect and edit `~/.zshrc.pre` if early-load setup is required.
-- **`~/.zshrc`** (main config): Portable Zsh configuration (`typeset -U path fpath`, `compinit -C`, `mise`, `sheldon`, `prmt`, `fzf`, aliases, and functions). Agents may inspect and edit `~/.zshrc`.
-- **`~/.zshrc.local`** (secrets & machine-specific): Holds API tokens, credentials, Tailscale IPs, and host-specific endpoints. **Agents must NEVER read, print, or edit `~/.zshrc.local`.** If a secret or machine-specific variable is needed, instruct the user to add it to `~/.zshrc.local` themselves.
-- **`~/.config/sheldon/plugins.toml`**: Declarative Zsh plugin list managed by Sheldon.
+- **`~/.config/fish/config.pre.fish`** (optional pre-init): Sourced before main `~/.config/fish/config.fish` interactive initialization (e.g., early `PATH` overrides via `fish_add_path -p`, or `fish_complete_path` additions). Agents may inspect and edit `~/.config/fish/config.pre.fish` if early-load setup is required.
+- **`~/.config/fish/config.fish`** (main config): Portable Fish configuration (Homebrew `shellenv`, `fish_add_path -p`, `mise`, `prmt`, `fzf`, `fish_vi_key_bindings`, aliases, and functions). Agents may inspect and edit `~/.config/fish/config.fish`.
+- **`~/.config/fish/config.local.fish`** (secrets & machine-specific): Holds API tokens, credentials, Tailscale IPs, and host-specific endpoints. **Agents must NEVER read, print, or edit `~/.config/fish/config.local.fish`.** If a secret or machine-specific variable is needed, instruct the user to add it to `~/.config/fish/config.local.fish` themselves.
 
 ## Conventions
 
-- **PATH**: Add new directories to the `path=(...)` array in `~/.zshrc` (deduplicated via `typeset -U path fpath`).
-- **Version management**: Use `mise` (`mise activate zsh`). Do not re-add `rbenv`, `nvm`, or `pyenv`.
-- **Plugins**: Add Zsh plugins to `~/.config/sheldon/plugins.toml` and run `sheldon lock --update`. Do not use `antigen` or `oh-my-zsh`.
+- **PATH**: Add new directories using `fish_add_path -p` in `~/.config/fish/config.fish` (or `~/.config/fish/config.pre.fish` for early-load).
+- **Version management**: Use `mise` (`mise activate fish | source`). Do not re-add `rbenv`, `nvm`, or `pyenv`.
+- **Plugins**: No plugin manager is used (do not install Fisher, Oh My Fish, or Sheldon). Rely on Fish built-ins (autosuggestions, syntax highlighting, history search, completions, `fish_vi_key_bindings`).
 
 ## Verification
 
-- Always run `zsh -n ~/.zshrc` (and `zsh -n ~/.zshrc.pre` if modified) after making any edits.
+- Always run `fish --no-execute ~/.config/fish/config.fish` (and `fish --no-execute ~/.config/fish/config.pre.fish` if modified) after making any edits.

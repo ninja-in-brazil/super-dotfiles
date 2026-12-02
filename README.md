@@ -23,7 +23,7 @@ This setup goes the opposite direction: **minimum bloat, maximum Rust, zero-lag 
 | **Terminal** | Heavy, sluggish terminals | **[Alacritty](https://alacritty.org/)** *(Rust)* | GPU-accelerated, `Buttonless`, `SimpleFullscreen`, `history = 0` (scrollback delegated to `tmux`). |
 | **Editor** | Vim / Neovim plugin soup | **[Helix (`hx`)](https://helix-editor.com/)** *(Rust)* | Native tree-sitter & LSP out of the box, easy TOML customization, death of plugin bloat—with Vim muscle-memory bindings included. |
 | **Team Chat** | Slack Desktop *(Electron)* | **[`slk`](https://github.com/slk-cli/slk)** *(Rust)* | Native terminal Slack client. Keep your team comms inside `tmux` and kill massive Electron memory & CPU bloat. |
-| **Shell & Prompt** | Oh-My-Zsh / Antigen / Starship | **[`sheldon`](https://sheldon.cli.rs/) + [`prmt`](https://github.com/3v0k4/prmt) + [`mise`](https://mise.jdx.dev/)** *(Rust)* | Instant plugin loading, ultra-lightweight prompt, and unified polyglot version management (no `rbenv`/`nvm`/`pyenv`). |
+| **Shell & Prompt** | Oh-My-Zsh / Antigen / Sheldon | **[Fish](https://fishshell.com/) (zero plugins) + [`prmt`](https://github.com/3v0k4/prmt) + [`mise`](https://mise.jdx.dev/)** | Built-in autosuggestions, syntax highlighting, completions, and vi-mode out of the box—no plugin manager needed, ultra-lightweight Rust prompt, and unified polyglot version management. |
 | **CLI Core** | `cat`, `ls` | **[`bat`](https://github.com/sharkdp/bat), [`lsd`](https://github.com/lsd-rs/lsd)** *(Rust)* | Syntax-highlighted previews and icon-rich listings. |
 | **Desktop Context** | Floating macOS windows & `Cmd+Tab` | **Ctrl + ` + [tmux](https://github.com/tmux/tmux)** | Modal computer use: one keystroke summons your entire fullscreen workspace. |
 
@@ -36,7 +36,7 @@ Traditional macOS window management forces you to hunt through overlapping windo
 1. **Press Ctrl + `** from anywhere on macOS (powered by [Hammerspoon](https://www.hammerspoon.org/)).
 2. **Alacritty** snaps into a borderless, `SimpleFullscreen` workspace—or hides just as fast when you need macOS.
 3. **`tmux`** (`prefix Ctrl+A`, `escape-time 0`) becomes your real window manager: each project, repo, or context lives in its own clean session and windows.
-4. **Helix, `slk`, and `zsh` + `fzf`** all run inside the same zero-latency modal plane—coding, navigating files, and answering Slack without ever touching the mouse or leaving the keyboard.
+4. **Helix, `slk`, and `fish` + `fzf`** all run inside the same zero-latency modal plane—coding, navigating files, and answering Slack without ever touching the mouse or leaving the keyboard.
 
 ```mermaid
 flowchart LR
@@ -44,7 +44,7 @@ flowchart LR
     A --> T["tmux (Prefix: Ctrl+A · escape-time 0)"]
     T --> H["Helix (hx) — Code"]
     T --> S["slk — Team Chat"]
-    T --> Z["zsh + fzf + prmt — Shell"]
+    T --> Z["fish + fzf + prmt — Shell"]
 ```
 
 ---
@@ -64,7 +64,7 @@ A workspace you live in all day should look sharp. Every layer of the stack is u
 - **Alacritty**: [`.config/alacritty/tokyo-night.toml`](.config/alacritty/tokyo-night.toml)
 - **Helix**: `theme = "tokyonight"` in [`.config/helix/config.toml`](.config/helix/config.toml)
 - **tmux**: Custom Tokyo Night status bar, active pane borders, and copy-mode highlights (`#16161e`, `#7aa2f7`, `#9ece6a`, `#3b4261`) in [`.tmux.conf`](.tmux.conf)
-- **fzf**: Matching Tokyo Night hex palette in [`.zshrc`](.zshrc)
+- **fzf**: Matching Tokyo Night hex palette in [`.config/fish/config.fish`](.config/fish/config.fish)
 - **slk**: `theme = "Tokyo Night True"` via [`.config/slk/themes/tokyo-night-true.toml`](.config/slk/themes/tokyo-night-true.toml)
 
 ---
@@ -141,8 +141,8 @@ The configuration files work best with these tools installed (via Homebrew / Car
 - [tmux](https://github.com/tmux/tmux) — Terminal multiplexer
 - [slk](https://github.com/slk-cli/slk) — Native Rust Slack TUI
 - [Hammerspoon](https://www.hammerspoon.org/) — macOS automation (`Ctrl + `` toggle)
-- [prmt](https://github.com/3v0k4/prmt) — Lightweight Rust Zsh prompt
-- [sheldon](https://sheldon.cli.rs/) — Fast Rust Zsh plugin manager
+- [Fish](https://fishshell.com/) — Friendly interactive shell with built-in autosuggestions, syntax highlighting, completions, and vi-mode (zero plugins)
+- [prmt](https://github.com/3v0k4/prmt) — Lightweight Rust prompt
 - [mise](https://mise.jdx.dev/) — Polyglot version manager
 - [fzf](https://github.com/junegunn/fzf) — Fuzzy finder
 - [bat](https://github.com/sharkdp/bat) — `cat` clone with syntax highlighting
@@ -152,10 +152,10 @@ The configuration files work best with these tools installed (via Homebrew / Car
 
 ## Shortcuts and Key Combinations
 
-### Zsh Aliases
-- `short` — Display `~/.zshrc` content
-- `ae` — Edit `~/.zshrc` with Helix (`hx`)
-- `ar` — Reload `~/.zshrc`
+### Fish Aliases
+- `short` — Display `~/.config/fish/config.fish` content
+- `ae` — Edit `~/.config/fish/config.fish` with Helix (`hx`)
+- `ar` — Reload `~/.config/fish/config.fish`
 - `cat` — Use `bat --paging=never` instead of `cat`
 - `la` — List all files with `lsd -al`
 - `cls` — Clear screen
@@ -171,7 +171,7 @@ The configuration files work best with these tools installed (via Homebrew / Car
 - `mux` — `tmuxinator`
 - `rshell` — Restart login shell (`exec $SHELL -l`)
 
-### Zsh Key Bindings
+### Fish Key Bindings
 - `Ctrl+R` — FZF history search (works in both insert and command mode)
 - `fbat` — FZF file selection with `bat` preview
 
@@ -230,7 +230,7 @@ Helix ([`.config/helix/config.toml`](.config/helix/config.toml)) is configured w
 ## Applying Changes
 
 After installation or updates:
-- **zsh**: Run `source ~/.zshrc` (or `ar`) or restart your terminal
+- **fish**: Run `source ~/.config/fish/config.fish` (or `ar`) or restart your terminal
 - **tmux**: Run `tmux source-file ~/.tmux.conf` or restart tmux
 - **helix**: Changes apply on next `hx` launch (or `:config-reload`)
 - **fzf**: Changes apply on next terminal session
