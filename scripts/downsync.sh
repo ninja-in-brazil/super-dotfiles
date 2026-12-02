@@ -20,6 +20,8 @@ FILES=(
   ".config/slk/config.toml"
   ".config/slk/themes/tokyo-night-true.toml"
   ".config/helix/config.toml"
+  ".config/lsd/colors.yml"
+  ".config/lsd/config.yml"
 )
 
 for rel in "${FILES[@]}"; do
