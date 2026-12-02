@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # super-dotfiles installation script
-# This script installs the .zshrc configuration
+# This script installs the dotfiles configuration
 
 set -e
 
@@ -42,7 +42,7 @@ if [[ ! -f "$PROJECT_ROOT/README.md" ]]; then
 fi
 
 # Configuration files to install (home directory)
-HOME_CONFIG_FILES=(".zshrc" ".tmux.conf" ".fzf.zsh")
+HOME_CONFIG_FILES=(".tmux.conf")
 
 # Configuration files to install (.config directory)
 CONFIG_DIR_FILES=(
@@ -51,7 +51,7 @@ CONFIG_DIR_FILES=(
     ".config/bat/config"
     ".config/helix/config.toml"
     ".config/lsd/config.yaml"
-    ".config/sheldon/plugins.toml"
+    ".config/fish/config.fish"
     ".config/slk/config.toml"
     ".config/slk/themes/tokyo-night-true.toml"
     ".hammerspoon/init.lua"
@@ -134,10 +134,10 @@ else
 fi
 
 # Check for common tools
-TOOLS=("hx" "tmux" "bat" "lsd" "fzf" "zoxide" "mise" "sheldon" "slk")
+TOOLS=("hx" "tmux" "bat" "lsd" "fzf" "mise" "fish" "slk")
 
 # Tools that can be installed via Homebrew
-BREW_TOOLS=("helix" "tmux" "bat" "lsd" "fzf" "zoxide" "mise" "sheldon" "slk")
+BREW_TOOLS=("helix" "tmux" "bat" "lsd" "fzf" "mise" "fish" "slk")
 
 for tool in "${TOOLS[@]}"; do
     if command -v "$tool" &> /dev/null; then
@@ -180,23 +180,9 @@ else
     print_status "Note: Hammerspoon is required for Alacritty terminal toggle functionality"
 fi
 
-# Check for sheldon
-if command -v sheldon &> /dev/null; then
-    print_success "sheldon found"
-else
-    print_warning "sheldon not found. Installing..."
-    if command -v brew &> /dev/null; then
-        brew install sheldon
-        print_success "sheldon installed"
-    else
-        print_error "Cannot install sheldon without Homebrew"
-    fi
-fi
-
 
 
 print_success "Installation complete!"
 print_status "To apply changes:"
-print_status "  - For .zshrc: run 'source ~/.zshrc' or restart your terminal"
-print_status "  - For .tmux.conf: run 'tmux source-file ~/.tmux.conf' or restart tmux"
-print_status "  - For .fzf.zsh: changes will apply on next terminal session" 
+print_status "  - For Fish: run 'source ~/.config/fish/config.fish' or restart your terminal"
+print_status "  - For .tmux.conf: run 'tmux source-file ~/.tmux.conf' or restart tmux" 
