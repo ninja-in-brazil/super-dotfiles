@@ -59,10 +59,10 @@ Example bindings from [`.hammerspoon/init.lua`](.hammerspoon/init.lua) (customiz
 
 | Chord | Action |
 | :--- | :--- |
-| `Ctrl + \`` | Toggle / hide **Alacritty** |
-| `Ctrl + 0` | Focus **Google Chrome** |
-| `Ctrl + -` | Focus **Antigravity** |
-| `Ctrl + 5` | Focus **Gemini** |
+| Ctrl + ` | Toggle / hide **Alacritty** |
+| Ctrl + 0 | Focus **Google Chrome** |
+| Ctrl + - | Focus **Antigravity** |
+| Ctrl + 5 | Focus **Gemini** |
 
 ---
 
