@@ -49,9 +49,11 @@ CONFIG_DIR_FILES=(
     ".config/alacritty/alacritty.toml"
     ".config/alacritty/tokyo-night.toml"
     ".config/bat/config"
+    ".config/helix/config.toml"
     ".config/lsd/config.yaml"
-    ".config/nvim/lua/plugins/nvim-tmux-navigation.lua"
-    ".config/nvim/lua/plugins/which.lua"
+    ".config/sheldon/plugins.toml"
+    ".config/slk/config.toml"
+    ".config/slk/themes/tokyo-night-true.toml"
     ".hammerspoon/init.lua"
 )
 
@@ -132,10 +134,10 @@ else
 fi
 
 # Check for common tools
-TOOLS=("nvim" "tmux" "bat" "lsd" "fzf" "zoxide" "rbenv" "nvm" "tmux-mem-cpu-load" "zsh-autosuggestions")
+TOOLS=("hx" "tmux" "bat" "lsd" "fzf" "zoxide" "mise" "sheldon" "slk" "tmux-mem-cpu-load")
 
 # Tools that can be installed via Homebrew
-BREW_TOOLS=("nvim" "tmux" "bat" "lsd" "fzf" "zoxide" "rbenv" "nvm" "tmux-mem-cpu-load" "zsh-autosuggestions")
+BREW_TOOLS=("helix" "tmux" "bat" "lsd" "fzf" "zoxide" "mise" "sheldon" "slk" "tmux-mem-cpu-load")
 
 for tool in "${TOOLS[@]}"; do
     if command -v "$tool" &> /dev/null; then
@@ -178,16 +180,16 @@ else
     print_status "Note: Hammerspoon is required for Alacritty terminal toggle functionality"
 fi
 
-# Check for antigen
-if [[ -f "$HOMEBREW_PREFIX/share/antigen/antigen.zsh" ]]; then
-    print_success "antigen found"
+# Check for sheldon
+if command -v sheldon &> /dev/null; then
+    print_success "sheldon found"
 else
-    print_warning "antigen not found. Installing..."
+    print_warning "sheldon not found. Installing..."
     if command -v brew &> /dev/null; then
-        brew install antigen
-        print_success "antigen installed"
+        brew install sheldon
+        print_success "sheldon installed"
     else
-        print_error "Cannot install antigen without Homebrew"
+        print_error "Cannot install sheldon without Homebrew"
     fi
 fi
 

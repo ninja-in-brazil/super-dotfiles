@@ -1,26 +1,29 @@
 # 🦸‍♂️ super-dotfiles
 
-A minimal, vim-optimized bootstrap for your macOS zsh and tmux setup. This repository provides a carefully curated foundation that you can customize and make your own.
+A speed-first, modal-optimized bootstrap for your macOS zsh, tmux, and Helix setup. This repository provides a lean, low-latency foundation that you can customize and make your own.
 
 ## Purpose
 
-This repository is designed to help you bootstrap your own personalized zsh/tmux development environment on macOS. Rather than providing a comprehensive solution, it focuses on:
+This repository is designed to help you bootstrap a fast, responsive development environment on macOS. Every tool is chosen for minimal startup overhead and maximum responsiveness:
 
+- **Speed-first toolchain** - Helix (`hx`), Alacritty, `prmt`, `sheldon`, and `mise` replace heavier alternatives (Neovim, Starship, Antigen, rbenv/nvm)
 - **Minimal, mnemonic aliases** - Easy to remember and type
-- **Vim-optimized workflow** - Consistent vim-style navigation across all tools
+- **Modal-optimized workflow** - Consistent vim-style navigation across Helix, zsh, tmux, and fzf
 - **Ergonomic key remappings** - Optimized for comfort and efficiency
 - **Customizable foundation** - Designed to be extended and personalized
 
-The goal is to give you a solid starting point that you can build upon, not a one-size-fits-all solution.
+The goal is to give you a solid, snappy starting point that you can build upon, not a one-size-fits-all solution.
 
-## Vim-Optimized Design
+## Speed-First, Modal-Optimized Design
 
-Everything in this setup is designed with vim users in mind:
+Everything in this setup is designed for instant startup and zero-lag modal editing:
 
-- **Neovim as the default editor** - All `vi`, `vim`, and `nv` aliases point to nvim
+- **Helix (`hx`) as the default editor** - Native, fast modal editor with `vi`, `vim`, and `nv` aliased to `hx`
+- **Alacritty terminal** - GPU-accelerated terminal emulator with Tokyo Night theme
+- **`prmt` prompt** - Lightweight, ultra-fast Zsh prompt (replaces Starship)
+- **`sheldon` + `mise`** - Fast Zsh plugin loading and polyglot version management
 - **Vim-style tmux navigation** - `Ctrl+H/J/K/L` for seamless pane/window navigation
 - **FZF integration** - File finding and history search with vim-like keybindings
-- **Consistent modal workflow** - Commands and shortcuts that feel natural to vim users
 
 ## Ergonomic Key Remappings
 
@@ -38,19 +41,18 @@ These remappings work together to create a more comfortable and efficient workfl
 
 ### Zsh Aliases
 - `short` - Display zshrc content
-- `ae` - Edit zshrc with nvim
+- `ae` - Edit zshrc with Helix (`hx`)
 - `ar` - Reload zshrc
-- `todo` - Open todos file in nvim
 - `cat` - Use bat instead of cat (no paging)
 - `la` - List all files with lsd
 - `cls` - Clear screen
 - `find_large_files` - Find and sort large files
-- `vi`, `vim`, `nv` - All open nvim
+- `vi`, `vim`, `nv` - All open Helix (`hx`)
 - `gco` - Git checkout
 - `gcam` - Git commit all modified
 - `gpu` - Git push
 - `gs` - Git status
-- `tk` - Edit tmux config
+- `tk` - Edit tmux config with Helix (`hx`)
 - `ta` - Attach to tmux session
 - `tko` - Kill tmux server
 - `mux` - Tmuxinator
@@ -73,12 +75,16 @@ These remappings work together to create a more comfortable and efficient workfl
 - `r` - Reload tmux config
 - `Ctrl+D` - Detach client
 
-### Neovim Tmux Navigation
-- `Ctrl+H` - Navigate left (vim pane/tmux window)
-- `Ctrl+J` - Navigate down (vim pane/tmux window)
-- `Ctrl+K` - Navigate up (vim pane/tmux window)
-- `Ctrl+L` - Navigate right (vim pane/tmux window)
-- `Ctrl+\` - Navigate to previous (vim pane/tmux window)
+### Helix Configuration
+Helix (`.config/helix/config.toml`) is configured with the `tokyonight` theme, system clipboard (`default-yank-register = "+"`), cursor shapes per mode, and Vim-style muscle-memory bindings:
+- `0` / `$` - Line start / line end
+- `{` / `}` - Previous / next paragraph
+- `%` - Match brackets
+- `D` / `Y` - Delete / yank to line end
+- `dd` / `yy` - Line-wise delete / yank
+- `p` / `P` - Paste without leaving pasted text selected
+- `gcc` (normal) / `gc` (select) - Toggle comments
+- `\uE000`–`\uE003` - Jump view left/down/up/right (tmux-compatible)
 
 ### FZF Configuration
 - `Ctrl+T` - File finder with bat preview
@@ -115,24 +121,7 @@ The goal is to create a setup that feels natural and efficient for your specific
 
 ## Installation
 
-### 1. Install LazyVim (Recommended)
-For the best vim experience, install [LazyVim](https://www.lazyvim.org/installation) - a modern Neovim configuration that provides a solid foundation for vim users:
-
-```bash
-# Backup existing Neovim config
-mv ~/.config/nvim{,.bak}
-
-# Clone LazyVim starter
-git clone https://github.com/LazyVim/starter ~/.config/nvim
-
-# Remove .git folder to make it your own
-rm -rf ~/.config/nvim/.git
-
-# Start Neovim to complete setup
-nvim
-```
-
-### 2. Install super-dotfiles
+### 1. Install super-dotfiles
 Run the installation script to set up all configuration files:
 
 ```bash
@@ -144,6 +133,8 @@ The script will:
 - Backup existing configuration files to `~/.backups` with timestamps
 - Install all configuration files to your home directory
 - Check for required dependencies
+
+If you modify `~/.config/sheldon/plugins.toml`, run `sheldon lock --update` to update the plugin lockfile.
 
 ### Hammerspoon Configuration
 For Alacritty terminal toggle functionality, install Hammerspoon via Homebrew. The installation script will install `.hammerspoon/init.lua` with the following configuration:
@@ -178,40 +169,44 @@ The script will automatically:
 
 The configuration files work best with these tools installed:
 - Homebrew
-- nvim
+- helix (`hx`)
 - tmux
 - bat
 - lsd
 - fzf
 - prmt
 - zoxide
-- rbenv
-- nvm
+- mise
+- sheldon
+- slk
 - tmux-mem-cpu-load
-- antigen
 - alacritty (terminal emulator)
 
 ## Configuration Files
 
 ### Home Directory
-- `.zshrc` - Zsh configuration with antigen, prmt, zoxide, and various aliases
+- `.zshrc` - Zsh configuration with sheldon, mise, prmt, zoxide, and aliases
 - `.tmux.conf` - Tmux configuration with custom keybindings and status bar
 - `.fzf.zsh` - FZF configuration for zsh integration
+- `AGENTS.md` - Agent instructions for shell configuration boundaries
 
 ### .config Directory
 - `.config/alacritty/alacritty.toml` - Alacritty terminal configuration
 - `.config/alacritty/tokyo-night.toml` - Alacritty Tokyo Night theme
+- `.config/helix/config.toml` - Helix editor configuration
+- `.config/sheldon/plugins.toml` - Sheldon Zsh plugin configuration
+- `.config/slk/config.toml` - Slk configuration
+- `.config/slk/themes/tokyo-night-true.toml` - Slk Tokyo Night True theme
 - `.hammerspoon/init.lua` - Hammerspoon configuration for toggling Alacritty
 - `.config/bat/config` - Bat (better cat) configuration
 - `.config/lsd/config.yaml` - LSD (better ls) configuration
-- `.config/nvim/lua/plugins/nvim-tmux-navigation.lua` - Neovim tmux navigation plugin
-- `.config/nvim/lua/plugins/which.lua` - Neovim which-key configuration
 
 ## Applying Changes
 
 After installation or updates:
 - **zsh**: Run `source ~/.zshrc` or restart your terminal
 - **tmux**: Run `tmux source-file ~/.tmux.conf` or restart tmux
+- **helix**: Changes apply on next `hx` launch (or `:config-reload`)
 - **fzf**: Changes apply on next terminal session
 - **bat**: Changes apply immediately
 - **alacritty**: Restart Alacritty terminal (or reload config automatically)
