@@ -42,7 +42,7 @@ if [[ ! -f "$PROJECT_ROOT/README.md" ]]; then
 fi
 
 # Configuration files to install (home directory)
-HOME_CONFIG_FILES=(".tmux.conf")
+HOME_CONFIG_FILES=(".tmux.conf" "AGENTS.md")
 
 # Configuration files to install (.config directory)
 CONFIG_DIR_FILES=(
@@ -50,6 +50,7 @@ CONFIG_DIR_FILES=(
     ".config/alacritty/tokyo-night.toml"
     ".config/bat/config"
     ".config/helix/config.toml"
+    ".config/lsd/colors.yaml"
     ".config/lsd/config.yaml"
     ".config/fish/config.fish"
     ".config/slk/config.toml"
