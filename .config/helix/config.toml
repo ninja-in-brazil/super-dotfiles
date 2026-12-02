@@ -1,0 +1,7 @@
+theme = "tokyonight"
+
+[keys.normal]
+"\uE000" = "jump_view_left"
+"\uE001" = "jump_view_down"
+"\uE002" = "jump_view_up"
+"\uE003" = "jump_view_right"

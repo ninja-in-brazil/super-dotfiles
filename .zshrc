@@ -29,7 +29,7 @@ fi
 
 # --- FZF ---
 export FZF_CTRL_C_COMMAND="true"
-export FZF_DEFAULT_OPTS="--tmux --layout reverse --border top"
+export FZF_DEFAULT_OPTS="--tmux --layout reverse --border top --color=fg:#c0caf5,bg:#16161e,hl:#7aa2f7,fg+:#c0caf5,bg+:#283457,hl+:#7dcfff,info:#7aa2f7,prompt:#7dcfff,pointer:#7dcfff,marker:#9ece6a,spinner:#9ece6a,header:#ff9e64,border:#3b4261,gutter:#16161e"
 export FZF_CTRL_T_OPTS="--tmux --layout reverse --border top --preview 'bat --color=always {}' --preview-window '~3'"
 
 if command -v fzf &>/dev/null; then
@@ -43,21 +43,20 @@ fbat() {
 }
 
 # --- Environment ---
-export EDITOR="nvim"
+export EDITOR="hx"
 bindkey -v
 
 # --- Aliases: Shell & Config ---
 alias short="cat ~/.zshrc"
-alias ae="nvim ~/.zshrc"
+alias ae="hx ~/.zshrc"
 alias ar="source ~/.zshrc"
 alias rshell="exec $SHELL -l"
 alias cls="clear"
 
 # --- Aliases: Editors & Notes ---
-alias vi="nvim"
-alias vim="nvim"
-alias nv="nvim"
-alias todo="nvim ~/Documents/Obsidian/KMS/Todos.md"
+alias vi="hx"
+alias vim="hx"
+alias nv="hx"
 
 # --- Aliases: Files & Tools ---
 alias cat="bat --paging=never"
@@ -72,7 +71,7 @@ alias gpu="git push"
 alias gs="git status"
 
 # --- Aliases: Tmux ---
-alias tk="nvim ~/.tmux.conf"
+alias tk="hx ~/.tmux.conf"
 alias ta="tmux a"
 alias tko="tmux kill-server"
 alias mux="tmuxinator"

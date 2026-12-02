@@ -71,19 +71,19 @@ import = [
 [[keyboard.bindings]]
 key = "H"
 mods = "Control|Shift"
-chars = "\u0001H"
+chars = "\uE000"
 
 [[keyboard.bindings]]
 key = "J"
 mods = "Control|Shift"
-chars = "\u0001J"
+chars = "\uE001"
 
 [[keyboard.bindings]]
 key = "K"
 mods = "Control|Shift"
-chars = "\u0001K"
+chars = "\uE002"
 
 [[keyboard.bindings]]
 key = "L"
 mods = "Control|Shift"
-chars = "\u0001L"
+chars = "\uE003"

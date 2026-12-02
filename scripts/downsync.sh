@@ -19,6 +19,7 @@ FILES=(
   ".config/alacritty/tokyo-night.toml"
   ".config/slk/config.toml"
   ".config/slk/themes/tokyo-night-true.toml"
+  ".config/helix/config.toml"
 )
 
 for rel in "${FILES[@]}"; do
