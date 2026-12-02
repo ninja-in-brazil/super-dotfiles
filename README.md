@@ -179,7 +179,6 @@ The configuration files work best with these tools installed:
 - mise
 - sheldon
 - slk
-- tmux-mem-cpu-load
 - alacritty (terminal emulator)
 
 ## Configuration Files

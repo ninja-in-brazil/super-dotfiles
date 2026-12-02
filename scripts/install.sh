@@ -134,10 +134,10 @@ else
 fi
 
 # Check for common tools
-TOOLS=("hx" "tmux" "bat" "lsd" "fzf" "zoxide" "mise" "sheldon" "slk" "tmux-mem-cpu-load")
+TOOLS=("hx" "tmux" "bat" "lsd" "fzf" "zoxide" "mise" "sheldon" "slk")
 
 # Tools that can be installed via Homebrew
-BREW_TOOLS=("helix" "tmux" "bat" "lsd" "fzf" "zoxide" "mise" "sheldon" "slk" "tmux-mem-cpu-load")
+BREW_TOOLS=("helix" "tmux" "bat" "lsd" "fzf" "zoxide" "mise" "sheldon" "slk")
 
 for tool in "${TOOLS[@]}"; do
     if command -v "$tool" &> /dev/null; then
