@@ -49,6 +49,23 @@ flowchart LR
 
 ---
 
+## Mnemonic App Shortcuts (No Spaces)
+
+Your Mac should feel like a **tuned instrument**, not a pile of overlapping windows. Instead of relying on macOS Spaces or `Cmd+Tab`—which force you to visually scan and remember *where* an app lives—[`.hammerspoon/init.lua`](.hammerspoon/init.lua) binds core applications to direct, muscle-memory `Ctrl + <key>` chords.
+
+Eliminating Spaces whenever possible removes the cognitive load of spatial context switching: one chord summons the exact app you need, instantaneously and deterministically.
+
+Example bindings from [`.hammerspoon/init.lua`](.hammerspoon/init.lua) (customize or add your own):
+
+| Chord | Action |
+| :--- | :--- |
+| `Ctrl + \`` | Toggle / hide **Alacritty** |
+| `Ctrl + 0` | Focus **Google Chrome** |
+| `Ctrl + -` | Focus **Antigravity** |
+| `Ctrl + 5` | Focus **Gemini** |
+
+---
+
 ## Helix Over Vim
 
 Vim and Neovim are legendary, but maintaining a fast, modern IDE experience in them often means babysitting dozens of plugins, Lua configs, and breaking updates.
@@ -96,8 +113,8 @@ The script will:
 
 If you modify `~/.config/sheldon/plugins.toml`, run `sheldon lock --update` to update the plugin lockfile.
 
-### 3. Enable `Ctrl + `` Terminal Toggle (Hammerspoon)
-Install [Hammerspoon](https://www.hammerspoon.org/) via Homebrew. `./scripts/install.sh` installs [`.hammerspoon/init.lua`](.hammerspoon/init.lua) with:
+### 3. Enable Mnemonic App Shortcuts (Hammerspoon)
+Install [Hammerspoon](https://www.hammerspoon.org/) via Homebrew. `./scripts/install.sh` installs [`.hammerspoon/init.lua`](.hammerspoon/init.lua) with the `Ctrl + `` Alacritty toggle and mnemonic `launchOrFocus` bindings:
 
 ```lua
 hs.hotkey.bind({"ctrl"}, "`", function()
@@ -140,7 +157,7 @@ The configuration files work best with these tools installed (via Homebrew / Car
 - [Helix (`hx`)](https://helix-editor.com/) — Modal text editor
 - [tmux](https://github.com/tmux/tmux) — Terminal multiplexer
 - [slk](https://github.com/slk-cli/slk) — Native Rust Slack TUI
-- [Hammerspoon](https://www.hammerspoon.org/) — macOS automation (`Ctrl + `` toggle)
+- [Hammerspoon](https://www.hammerspoon.org/) — macOS automation (mnemonic app shortcuts & `Ctrl + `` toggle)
 - [Fish](https://fishshell.com/) — Friendly interactive shell with built-in autosuggestions, syntax highlighting, completions, and vi-mode (zero plugins)
 - [prmt](https://github.com/3v0k4/prmt) — Lightweight Rust prompt
 - [mise](https://mise.jdx.dev/) — Polyglot version manager
@@ -221,7 +238,7 @@ Helix ([`.config/helix/config.toml`](.config/helix/config.toml)) is configured w
 - [`.config/sheldon/plugins.toml`](.config/sheldon/plugins.toml) — Sheldon Zsh plugin configuration
 - [`.config/slk/config.toml`](.config/slk/config.toml) — Slk configuration
 - [`.config/slk/themes/tokyo-night-true.toml`](.config/slk/themes/tokyo-night-true.toml) — Slk Tokyo Night True theme
-- [`.hammerspoon/init.lua`](.hammerspoon/init.lua) — Hammerspoon configuration for `Ctrl + `` Alacritty toggle
+- [`.hammerspoon/init.lua`](.hammerspoon/init.lua) — Hammerspoon configuration for mnemonic app shortcuts and `Ctrl + `` Alacritty toggle
 - [`.config/bat/config`](.config/bat/config) — Bat configuration
 - [`.config/lsd/config.yaml`](.config/lsd/config.yaml) — LSD configuration
 
