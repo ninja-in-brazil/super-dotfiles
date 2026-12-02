@@ -21,6 +21,7 @@ FILES=(
   ".config/helix/config.toml"
   ".config/lsd/colors.yaml"
   ".config/lsd/config.yaml"
+  ".hammerspoon/init.lua"
 )
 
 for rel in "${FILES[@]}"; do
