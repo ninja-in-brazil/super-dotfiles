@@ -25,7 +25,7 @@ This setup goes the opposite direction: **minimum bloat, maximum Rust, zero-lag 
 | **Team Chat** | Slack Desktop *(Electron)* | **[`slk`](https://github.com/slk-cli/slk)** *(Rust)* | Native terminal Slack client. Keep your team comms inside `tmux` and kill massive Electron memory & CPU bloat. |
 | **Shell & Prompt** | Oh-My-Zsh / Antigen / Starship | **[`sheldon`](https://sheldon.cli.rs/) + [`prmt`](https://github.com/3v0k4/prmt) + [`mise`](https://mise.jdx.dev/)** *(Rust)* | Instant plugin loading, ultra-lightweight prompt, and unified polyglot version management (no `rbenv`/`nvm`/`pyenv`). |
 | **CLI Core** | `cat`, `ls`, `cd` | **[`bat`](https://github.com/sharkdp/bat), [`lsd`](https://github.com/lsd-rs/lsd), [`zoxide`](https://github.com/ajeetdsouza/zoxide)** *(Rust)* | Syntax-highlighted previews, icon-rich listings, and smart directory jumping. |
-| **Desktop Context** | Floating macOS windows & `Cmd+Tab` | **`Ctrl + `` + [`tmux`](https://github.com/tmux/tmux)** | Modal computer use: one keystroke summons your entire fullscreen workspace. |
+| **Desktop Context** | Floating macOS windows & `Cmd+Tab` | **Ctrl + ` + [tmux](https://github.com/tmux/tmux)** | Modal computer use: one keystroke summons your entire fullscreen workspace. |
 
 ---
 
@@ -33,7 +33,7 @@ This setup goes the opposite direction: **minimum bloat, maximum Rust, zero-lag 
 
 Traditional macOS window management forces you to hunt through overlapping windows, Spaces, and `Cmd+Tab` lists. `super-dotfiles` treats your terminal as a **modal operating environment**:
 
-1. **Press `Ctrl + ``** from anywhere on macOS (powered by [Hammerspoon](https://www.hammerspoon.org/)).
+1. **Press Ctrl + `** from anywhere on macOS (powered by [Hammerspoon](https://www.hammerspoon.org/)).
 2. **Alacritty** snaps into a borderless, `SimpleFullscreen` workspace—or hides just as fast when you need macOS.
 3. **`tmux`** (`prefix Ctrl+A`, `escape-time 0`) becomes your real window manager: each project, repo, or context lives in its own clean session and windows.
 4. **Helix, `slk`, and `zsh` + `fzf`** all run inside the same zero-latency modal plane—coding, navigating files, and answering Slack without ever touching the mouse or leaving the keyboard.
