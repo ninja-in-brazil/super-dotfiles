@@ -7,14 +7,14 @@ hs.hotkey.bind({"ctrl"}, "`", function()
   end
 end)
 
-hs.hotkey.bind({"ctrl"}, "0", function()
-  hs.application.launchOrFocus("Google Chrome")
-end)
-
 hs.hotkey.bind({"ctrl"}, "-", function()
   hs.application.launchOrFocus("Antigravity")
 end)
 
 hs.hotkey.bind({"ctrl"}, "5", function()
   hs.application.launchOrFocus("Gemini")
+end)
+
+hs.hotkey.bind({"ctrl"}, "8", function()
+  hs.application.launchOrFocus("Safari")
 end)

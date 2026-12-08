@@ -18,7 +18,6 @@ FILES=(
   ".config/alacritty/tokyo-night.toml"
   ".config/slk/config.toml"
   ".config/slk/themes/tokyo-night-true.toml"
-  ".config/helix/config.toml"
   ".config/lsd/colors.yaml"
   ".config/lsd/config.yaml"
   ".hammerspoon/init.lua"
