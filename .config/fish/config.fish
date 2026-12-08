@@ -68,19 +68,19 @@ if status is-interactive
     end
 
     # --- Environment ---
-    set -gx EDITOR hx
+    set -gx EDITOR nvim
 
     # --- Aliases: Shell & Config ---
     alias short="cat ~/.config/fish/config.fish"
-    alias ae="hx ~/.config/fish/config.fish"
+    alias ae="nvim ~/.config/fish/config.fish"
     alias ar="source ~/.config/fish/config.fish"
     alias rshell="exec fish -l"
     alias cls="clear"
 
     # --- Aliases: Editors & Notes ---
-    alias vi="hx"
-    alias vim="hx"
-    alias nv="hx"
+    alias vi="nvim"
+    alias vim="nvim"
+    alias nv="nvim"
 
     # --- Aliases: Files & Tools ---
     alias cat="bat --paging=never"
@@ -95,7 +95,7 @@ if status is-interactive
     alias gs="git status"
 
     # --- Aliases: Tmux ---
-    alias tk="hx ~/.tmux.conf"
+    alias tk="nv ~/.tmux.conf"
     alias ta="tmux a"
     alias tko="tmux kill-server"
     alias mux="tmuxinator"
