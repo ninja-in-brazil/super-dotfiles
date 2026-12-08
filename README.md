@@ -2,7 +2,7 @@
 
 [![macOS](https://img.shields.io/badge/platform-macOS-16161e?style=flat-square&logo=apple&logoColor=c0caf5)](https://www.apple.com/macos/)
 [![Rust-Powered](https://img.shields.io/badge/stack-Rust--first-ff9e64?style=flat-square&logo=rust&logoColor=16161e)](https://www.rust-lang.org/)
-[![Helix](https://img.shields.io/badge/editor-Helix-7aa2f7?style=flat-square)](https://helix-editor.com/)
+[![Neovim](https://img.shields.io/badge/editor-Neovim-7aa2f7?style=flat-square&logo=neovim&logoColor=c0caf5)](https://neovim.io/)
 [![tmux](https://img.shields.io/badge/multiplexer-tmux-9ece6a?style=flat-square)](https://github.com/tmux/tmux)
 [![Tokyo Night](https://img.shields.io/badge/theme-Tokyo%20Night-bb9af7?style=flat-square)](https://github.com/enkia/tokyo-night-vscode-theme)
 
@@ -21,7 +21,7 @@ This setup goes the opposite direction: **minimum bloat, maximum Rust, zero-lag 
 | Layer | Traditional Bloat | Tuned Instrument (`super-dotfiles`) | Why It Wins |
 | :--- | :--- | :--- | :--- |
 | **Terminal** | Heavy, sluggish terminals | **[Alacritty](https://alacritty.org/)** *(Rust)* | GPU-accelerated, `Buttonless`, `SimpleFullscreen`, `history = 0` (scrollback delegated to `tmux`). |
-| **Editor** | Vim / Neovim plugin soup | **[Helix (`hx`)](https://helix-editor.com/)** *(Rust)* | Native tree-sitter & LSP out of the box, easy TOML customization, death of plugin bloat—with Vim muscle-memory bindings included. |
+| **Editor** | Heavy IDE / bloated plugin soup | **[Neovim (`nvim`)](https://neovim.io/) + [`nvim-custom`](https://github.com/leouofa/nvim-custom)** | Switched back from Helix to Neovim with a lean, customized config (`nvim-custom`) to speed things up while keeping full Vim ergonomics. |
 | **Team Chat** | Slack Desktop *(Electron)* | **[`slk`](https://github.com/slk-cli/slk)** *(Rust)* | Native terminal Slack client. Keep your team comms inside `tmux` and kill massive Electron memory & CPU bloat. |
 | **Shell & Prompt** | Oh-My-Zsh / Antigen / Sheldon | **[Fish](https://fishshell.com/) (zero plugins) + [`prmt`](https://github.com/3v0k4/prmt) + [`mise`](https://mise.jdx.dev/)** | Built-in autosuggestions, syntax highlighting, completions, and vi-mode out of the box—no plugin manager needed, ultra-lightweight Rust prompt, and unified polyglot version management. |
 | **CLI Core** | `cat`, `ls` | **[`bat`](https://github.com/sharkdp/bat), [`lsd`](https://github.com/lsd-rs/lsd)** *(Rust)* | Syntax-highlighted previews and icon-rich listings. |
@@ -36,13 +36,13 @@ Traditional macOS window management forces you to hunt through overlapping windo
 1. **Press Ctrl + `** from anywhere on macOS (powered by [Hammerspoon](https://www.hammerspoon.org/)).
 2. **Alacritty** snaps into a borderless, `SimpleFullscreen` workspace—or hides just as fast when you need macOS.
 3. **`tmux`** (`prefix Ctrl+A`, `escape-time 0`) becomes your real window manager: each project, repo, or context lives in its own clean session and windows.
-4. **Helix, `slk`, and `fish` + `fzf`** all run inside the same zero-latency modal plane—coding, navigating files, and answering Slack without ever touching the mouse or leaving the keyboard.
+4. **Neovim, `slk`, and `fish` + `fzf`** all run inside the same zero-latency modal plane—coding, navigating files, and answering Slack without ever touching the mouse or leaving the keyboard.
 
 ```mermaid
 flowchart LR
     K["Caps Lock (Ctrl) + `"] -->|Hammerspoon Toggle| A["Alacritty (Buttonless Fullscreen)"]
     A --> T["tmux (Prefix: Ctrl+A · escape-time 0)"]
-    T --> H["Helix (hx) — Code"]
+    T --> H["Neovim (nvim) — Code"]
     T --> S["slk — Team Chat"]
     T --> Z["fish + fzf + prmt — Shell"]
 ```
@@ -66,11 +66,11 @@ Example bindings from [`.hammerspoon/init.lua`](.hammerspoon/init.lua) (customiz
 
 ---
 
-## Helix Over Vim
+## Neovim (`nvim-custom`)
 
-Vim and Neovim are legendary, but maintaining a fast, modern IDE experience in them often means babysitting dozens of plugins, Lua configs, and breaking updates.
+After running Helix (`hx`) for a while, we're switching back to **Neovim (`nvim`)**—this time powered by a lean, customized configuration at [**`leouofa/nvim-custom`**](https://github.com/leouofa/nvim-custom) to speed things up.
 
-**Helix (`hx`)** gives you native Rust performance, built-in tree-sitter, and out-of-the-box LSP support in a single clean [`config.toml`](.config/helix/config.toml). To keep your hands happy, `vi`, `vim`, and `nv` are aliased to `hx`, and familiar Vim muscle-memory bindings (`0`, `$`, `{`, `}`, `%`, `D`, `Y`, `dd`, `yy`, `gcc`/`gc`, system clipboard `+`) are preconfigured.
+You get full Vim muscle-memory ergonomics, fast startup, and tailored workflows without the overhead of bloated plugin distributions.
 
 ---
 
@@ -79,7 +79,7 @@ Vim and Neovim are legendary, but maintaining a fast, modern IDE experience in t
 A workspace you live in all day should look sharp. Every layer of the stack is unified under **Tokyo Night** so your eyes never fight mismatched palettes:
 
 - **Alacritty**: [`.config/alacritty/tokyo-night.toml`](.config/alacritty/tokyo-night.toml)
-- **Helix**: `theme = "tokyonight"` in [`.config/helix/config.toml`](.config/helix/config.toml)
+- **Neovim**: Tokyo Night via [`leouofa/nvim-custom`](https://github.com/leouofa/nvim-custom)
 - **tmux**: Custom Tokyo Night status bar, active pane borders, and copy-mode highlights (`#16161e`, `#7aa2f7`, `#9ece6a`, `#3b4261`) in [`.tmux.conf`](.tmux.conf)
 - **fzf**: Matching Tokyo Night hex palette in [`.config/fish/config.fish`](.config/fish/config.fish)
 - **slk**: `theme = "Tokyo Night True"` via [`.config/slk/themes/tokyo-night-true.toml`](.config/slk/themes/tokyo-night-true.toml)
@@ -154,7 +154,7 @@ The configuration files work best with these tools installed (via Homebrew / Car
 
 - [Homebrew](https://brew.sh/)
 - [Alacritty](https://alacritty.org/) — GPU-accelerated terminal emulator
-- [Helix (`hx`)](https://helix-editor.com/) — Modal text editor
+- [Neovim (`nvim`)](https://neovim.io/) — Modal text editor (configured via [`leouofa/nvim-custom`](https://github.com/leouofa/nvim-custom))
 - [tmux](https://github.com/tmux/tmux) — Terminal multiplexer
 - [slk](https://github.com/slk-cli/slk) — Native Rust Slack TUI
 - [Hammerspoon](https://www.hammerspoon.org/) — macOS automation (mnemonic app shortcuts & `Ctrl + `` toggle)
@@ -171,18 +171,18 @@ The configuration files work best with these tools installed (via Homebrew / Car
 
 ### Fish Aliases
 - `short` — Display `~/.config/fish/config.fish` content
-- `ae` — Edit `~/.config/fish/config.fish` with Helix (`hx`)
+- `ae` — Edit `~/.config/fish/config.fish` with Neovim (`nvim`)
 - `ar` — Reload `~/.config/fish/config.fish`
 - `cat` — Use `bat --paging=never` instead of `cat`
 - `la` — List all files with `lsd -al`
 - `cls` — Clear screen
 - `find_large_files` — Find and sort large files
-- `vi`, `vim`, `nv` — All open Helix (`hx`)
+- `vi`, `vim`, `nv` — All open Neovim (`nvim`)
 - `gco` — `git checkout`
 - `gcam` — `git commit -am`
 - `gpu` — `git push`
 - `gs` — `git status`
-- `tk` — Edit `~/.tmux.conf` with Helix (`hx`)
+- `tk` — Edit `~/.tmux.conf` with Neovim (`nvim`)
 - `ta` — Attach to tmux session (`tmux a`)
 - `tko` — Kill tmux server (`tmux kill-server`)
 - `mux` — `tmuxinator`
@@ -204,16 +204,8 @@ The configuration files work best with these tools installed (via Homebrew / Car
 - `c` — Create new window in current directory
 - `Ctrl+D` — Detach client
 
-### Helix Configuration
-Helix ([`.config/helix/config.toml`](.config/helix/config.toml)) is configured with the `tokyonight` theme, system clipboard (`default-yank-register = "+"`), cursor shapes per mode, and Vim-style muscle-memory bindings:
-- `0` / `$` — Line start / line end
-- `{` / `}` — Previous / next paragraph
-- `%` — Match brackets
-- `D` / `Y` — Delete / yank to line end
-- `dd` / `yy` — Line-wise delete / yank
-- `p` / `P` — Paste without leaving pasted text selected
-- `gcc` (normal) / `gc` (select) — Toggle comments
-- `\uE000`–`\uE003` — Jump view left/down/up/right (mapped from `Ctrl+Shift+H/J/K/L` in Alacritty)
+### Neovim Configuration
+Neovim (`nvim`) is managed externally via [**`leouofa/nvim-custom`**](https://github.com/leouofa/nvim-custom) for a fast, customized setup.
 
 ### FZF Configuration & Options
 - `Ctrl+T` — File finder with `bat` preview (3 lines above cursor)
@@ -234,7 +226,6 @@ Helix ([`.config/helix/config.toml`](.config/helix/config.toml)) is configured w
 ### `.config` & `.hammerspoon` Directories
 - [`.config/alacritty/alacritty.toml`](.config/alacritty/alacritty.toml) — Alacritty terminal configuration (`SimpleFullscreen`, `Buttonless`)
 - [`.config/alacritty/tokyo-night.toml`](.config/alacritty/tokyo-night.toml) — Alacritty Tokyo Night theme
-- [`.config/helix/config.toml`](.config/helix/config.toml) — Helix editor configuration
 - [`.config/sheldon/plugins.toml`](.config/sheldon/plugins.toml) — Sheldon Zsh plugin configuration
 - [`.config/slk/config.toml`](.config/slk/config.toml) — Slk configuration
 - [`.config/slk/themes/tokyo-night-true.toml`](.config/slk/themes/tokyo-night-true.toml) — Slk Tokyo Night True theme
@@ -249,7 +240,7 @@ Helix ([`.config/helix/config.toml`](.config/helix/config.toml)) is configured w
 After installation or updates:
 - **fish**: Run `source ~/.config/fish/config.fish` (or `ar`) or restart your terminal
 - **tmux**: Run `tmux source-file ~/.tmux.conf` or restart tmux
-- **helix**: Changes apply on next `hx` launch (or `:config-reload`)
+- **neovim**: Changes apply on next `nvim` launch (managed via [`leouofa/nvim-custom`](https://github.com/leouofa/nvim-custom))
 - **fzf**: Changes apply on next terminal session
 - **bat / lsd**: Changes apply immediately
 - **alacritty**: Restart Alacritty terminal (live reload is disabled for speed)
