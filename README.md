@@ -21,7 +21,7 @@ This setup goes the opposite direction: **minimum bloat, maximum Rust, zero-lag 
 | Layer | Traditional Bloat | Tuned Instrument (`super-dotfiles`) | Why It Wins |
 | :--- | :--- | :--- | :--- |
 | **Terminal** | Heavy, sluggish terminals | **[Alacritty](https://alacritty.org/)** *(Rust)* | GPU-accelerated, `Buttonless`, `SimpleFullscreen`, `history = 0` (scrollback delegated to `tmux`). |
-| **Editor** | Heavy IDE / bloated plugin soup | **[Neovim (`nvim`)](https://neovim.io/) + [`nvim-custom`](https://github.com/leouofa/nvim-custom)** | Switched back from Helix to Neovim with a lean, customized config (`nvim-custom`) to speed things up while keeping full Vim ergonomics. |
+| **Editor** | Heavy IDE / bloated plugin soup | **[Neovim (`nvim`)](https://neovim.io/) + [`nvim-custom`](https://github.com/leouofa/nvim-custom)** | Neovim with a lean, customized config (`nvim-custom`) to speed things up while keeping full Vim ergonomics. |
 | **Team Chat** | Slack Desktop *(Electron)* | **[`slk`](https://github.com/slk-cli/slk)** *(Rust)* | Native terminal Slack client. Keep your team comms inside `tmux` and kill massive Electron memory & CPU bloat. |
 | **Shell & Prompt** | Oh-My-Zsh / Antigen / Sheldon | **[Fish](https://fishshell.com/) (zero plugins) + [`prmt`](https://github.com/3v0k4/prmt) + [`mise`](https://mise.jdx.dev/)** | Built-in autosuggestions, syntax highlighting, completions, and vi-mode out of the box—no plugin manager needed, ultra-lightweight Rust prompt, and unified polyglot version management. |
 | **CLI Core** | `cat`, `ls` | **[`bat`](https://github.com/sharkdp/bat), [`lsd`](https://github.com/lsd-rs/lsd)** *(Rust)* | Syntax-highlighted previews and icon-rich listings. |
