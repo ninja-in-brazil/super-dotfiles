@@ -1,0 +1,7 @@
+# /Users/leonid/.config/tmuxinator/agi.yml
+
+name: agi
+root: ~/src/octopus
+
+windows:
+  - terminal: agi

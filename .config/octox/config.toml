@@ -1,0 +1,5 @@
+hotkey = "Ctrl+'"
+scripts_dir = "~/.octox"
+default_shell = "fish"
+cache_path = "~/.config/octox/cache.json"
+pinned = ["add-todo", "add-note"]

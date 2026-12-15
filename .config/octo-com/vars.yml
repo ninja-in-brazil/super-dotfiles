@@ -1,0 +1,7 @@
+# Shared variables for Octopus commands
+writing_rules_memory_id: 5
+research_project_id: 3
+
+# Content Generation
+content_ideas_list_id: 9
+article_generation_prompt_template_id: 6

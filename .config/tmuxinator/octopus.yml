@@ -1,0 +1,28 @@
+# /Users/leonid/.config/tmuxinator/octopus.yml
+
+name: octopus
+root: ~/src/octopus
+
+# Specifies (by name or index) which window will be selected on project startup. If not set, the first window is used.
+startup_window: s
+
+windows:
+  - s: slk
+  - prod:
+      layout: even-vertical
+      panes:
+        - doer-tui
+        - noteking-tui
+  - dev:
+      layout: even-vertical
+      panes:
+        - memorable-tui
+        - devbook-tui
+  - com:
+      layout: even-vertical
+      panes:
+        - com
+        - work
+  - ai: opencode
+  - octopus: octo
+  - cli: la
