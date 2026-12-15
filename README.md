@@ -26,6 +26,11 @@ This setup goes the opposite direction: **minimum bloat, maximum Rust, zero-lag 
 | **Shell & Prompt** | Oh-My-Zsh / Antigen / Sheldon | **[Fish](https://fishshell.com/) (zero plugins) + [`prmt`](https://github.com/3v0k4/prmt) + [`mise`](https://mise.jdx.dev/)** | Built-in autosuggestions, syntax highlighting, completions, and vi-mode out of the box—no plugin manager needed, ultra-lightweight Rust prompt, and unified polyglot version management. |
 | **CLI Core** | `cat`, `ls` | **[`bat`](https://github.com/sharkdp/bat), [`lsd`](https://github.com/lsd-rs/lsd)** *(Rust)* | Syntax-highlighted previews and icon-rich listings. |
 | **Desktop Context** | Floating macOS windows & `Cmd+Tab` | **Ctrl + ` + [tmux](https://github.com/tmux/tmux)** | Modal computer use: one keystroke summons your entire fullscreen workspace. |
+| **App Switcher** | `Cmd+Tab` / Spotlight | **`octo-switch`** | Instant, Tokyo Night-themed app switching with pinned slots (`Safari`, `Antigravity`, `Mail`). |
+| **Quick Scripts** | Hunting for scripts in terminals | **`octox`** | Global `Ctrl+'` hotkey launcher for Fish scripts with pinned actions (`add-todo`, `add-note`). |
+| **Prompt & Runbook Engine** | Heavy prompt SDKs & cloud registries | **[`octo-com`](https://github.com/octopus-harness/octo-com)** *(Rust)* | Zero-bloat Markdown runbook & reusable prompt engine (`com` CLI + `octo-com` TUI) with sub-ms startup. |
+| **Runbooks** | Manual multi-step terminal routines | **`octo-run`** | Structured, repeatable runbooks (`~/.runs`) for consistent execution. |
+| **Session Orchestration** | Manually recreating `tmux` layouts | **[`tmuxinator`](https://github.com/tmuxinator/tmuxinator)** | Declarative YAML `tmux` workspaces (`octopus`, `agi`)—launch full multi-window/pane setups in one command. |
 
 ---
 
