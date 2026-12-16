@@ -91,6 +91,9 @@ A workspace you live in all day should look sharp. Every layer of the stack is u
 - **Wallpaper**: [`wallpapers/gundam-space.jpg`](wallpapers/gundam-space.jpg)
 
 <img src="wallpapers/gundam-space.jpg" width="400" alt="Gundam Space Wallpaper" />
+- **mac appearance settings**: [`docs/mac-appearance-settings.jpg`](docs/mac-appearance-settings.jpg)
+
+<img src="docs/mac-appearance-settings.jpg" width="400" alt="macOS Appearance Settings" />
 
 ---
 
