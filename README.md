@@ -29,6 +29,7 @@ This setup goes the opposite direction: **minimum bloat, maximum Rust, zero-lag 
 | **App Switcher** | `Cmd+Tab` / Spotlight | **`octo-switch`** | Instant, Tokyo Night-themed app switching with pinned slots (`Safari`, `Antigravity`, `Mail`). |
 | **Quick Scripts** | Hunting for scripts in terminals | **`octox`** | Global `Ctrl+'` hotkey launcher for Fish scripts with pinned actions (`add-todo`, `add-note`). |
 | **Prompt & Runbook Engine** | Heavy prompt SDKs & cloud registries | **[`octo-com`](https://github.com/octopus-harness/octo-com)** *(Rust)* | Zero-bloat Markdown runbook & reusable prompt engine (`com` CLI + `octo-com` TUI) with sub-ms startup. |
+| **Workspace Isolation** | Cluttered branches & browser dashboards | **[`octo-work`](https://github.com/octopus-harness/octo-work)** *(Rust)* | Keyboard-driven 3-pane Ratatui TUI workspace manager for AI agent harnesses and rapid developer task isolation. |
 | **Runbooks** | Manual multi-step terminal routines | **`octo-run`** | Structured, repeatable runbooks (`~/.runs`) for consistent execution. |
 | **Session Orchestration** | Manually recreating `tmux` layouts | **[`tmuxinator`](https://github.com/tmuxinator/tmuxinator)** | Declarative YAML `tmux` workspaces (`octopus`, `agi`)—launch full multi-window/pane setups in one command. |
 
