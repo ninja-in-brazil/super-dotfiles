@@ -88,6 +88,9 @@ A workspace you live in all day should look sharp. Every layer of the stack is u
 - **tmux**: Custom Tokyo Night status bar, active pane borders, and copy-mode highlights (`#16161e`, `#7aa2f7`, `#9ece6a`, `#3b4261`) in [`.tmux.conf`](.tmux.conf)
 - **fzf**: Matching Tokyo Night hex palette in [`.config/fish/config.fish`](.config/fish/config.fish)
 - **slk**: `theme = "Tokyo Night True"` via [`.config/slk/themes/tokyo-night-true.toml`](.config/slk/themes/tokyo-night-true.toml)
+- **Wallpaper**: [`wallpapers/gundam-space.jpg`](wallpapers/gundam-space.jpg)
+
+<img src="wallpapers/gundam-space.jpg" width="400" alt="Gundam Space Wallpaper" />
 
 ---
 
