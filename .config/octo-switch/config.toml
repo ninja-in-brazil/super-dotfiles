@@ -1,0 +1,9 @@
+pinned = ["com.apple.Safari", "com.google.antigravity", "com.apple.mail"]
+
+[theme]
+background = "#1a1b26"
+selection_bg = "#283457"
+border = "#414868"
+text = "#c0caf5"
+text_dim = "#565f89"
+slot = "#7aa2f7"

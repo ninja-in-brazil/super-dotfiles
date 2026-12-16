@@ -99,6 +99,11 @@ if status is-interactive
     alias ta="tmux a"
     alias tko="tmux kill-server"
     alias mux="tmuxinator"
+
+    # --- Aliases: Location ---
+    alias co="cd ~/src/octopus/"
+    alias cs="cd ~/src/"
+
 end
 
 # --- Local / Machine-Specific Overrides & Secrets ---

@@ -21,6 +21,13 @@ FILES=(
   ".config/lsd/colors.yaml"
   ".config/lsd/config.yaml"
   ".hammerspoon/init.lua"
+  ".config/octo-com/config.json"
+  ".config/octo-com/vars.yml"
+  ".config/octo-run/config.json"
+  ".config/octo-switch/config.toml"
+  ".config/octox/config.toml"
+  ".config/tmuxinator/agi.yml"
+  ".config/tmuxinator/octopus.yml"
 )
 
 for rel in "${FILES[@]}"; do

@@ -3,7 +3,7 @@ name = "Tokyo Night True"
 [colors]
 # Core semantic palette (canonical Tokyo Night "night")
 primary      = "#3D59A1" # Blue
-accent       = "#9ECE6A" # Green
+accent       = "#5F8F3D" # Green (darkened for readable INSERT badge text)
 warning      = "#E0AF68" # Yellow
 error        = "#F7768E" # Red
 

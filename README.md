@@ -26,6 +26,12 @@ This setup goes the opposite direction: **minimum bloat, maximum Rust, zero-lag 
 | **Shell & Prompt** | Oh-My-Zsh / Antigen / Sheldon | **[Fish](https://fishshell.com/) (zero plugins) + [`prmt`](https://github.com/3v0k4/prmt) + [`mise`](https://mise.jdx.dev/)** | Built-in autosuggestions, syntax highlighting, completions, and vi-mode out of the box—no plugin manager needed, ultra-lightweight Rust prompt, and unified polyglot version management. |
 | **CLI Core** | `cat`, `ls` | **[`bat`](https://github.com/sharkdp/bat), [`lsd`](https://github.com/lsd-rs/lsd)** *(Rust)* | Syntax-highlighted previews and icon-rich listings. |
 | **Desktop Context** | Floating macOS windows & `Cmd+Tab` | **Ctrl + ` + [tmux](https://github.com/tmux/tmux)** | Modal computer use: one keystroke summons your entire fullscreen workspace. |
+| **App Switcher** | `Cmd+Tab` / Spotlight | **`octo-switch`** | Instant, Tokyo Night-themed app switching with pinned slots (`Safari`, `Antigravity`, `Mail`). |
+| **Quick Scripts** | Hunting for scripts in terminals | **`octox`** | Global `Ctrl+'` hotkey launcher for Fish scripts with pinned actions (`add-todo`, `add-note`). |
+| **Prompt & Runbook Engine** | Heavy prompt SDKs & cloud registries | **[`octo-com`](https://github.com/octopus-harness/octo-com)** *(Rust)* | Zero-bloat Markdown runbook & reusable prompt engine (`com` CLI + `octo-com` TUI) with sub-ms startup. |
+| **Workspace Isolation** | Cluttered branches & browser dashboards | **[`octo-work`](https://github.com/octopus-harness/octo-work)** *(Rust)* | Keyboard-driven 3-pane Ratatui TUI workspace manager for AI agent harnesses and rapid developer task isolation. |
+| **Runbooks** | Manual multi-step terminal routines | **`octo-run`** | Structured, repeatable runbooks (`~/.runs`) for consistent execution. |
+| **Session Orchestration** | Manually recreating `tmux` layouts | **[`tmuxinator`](https://github.com/tmuxinator/tmuxinator)** | Declarative YAML `tmux` workspaces (`octopus`, `agi`)—launch full multi-window/pane setups in one command. |
 
 ---
 
@@ -83,6 +89,12 @@ A workspace you live in all day should look sharp. Every layer of the stack is u
 - **tmux**: Custom Tokyo Night status bar, active pane borders, and copy-mode highlights (`#16161e`, `#7aa2f7`, `#9ece6a`, `#3b4261`) in [`.tmux.conf`](.tmux.conf)
 - **fzf**: Matching Tokyo Night hex palette in [`.config/fish/config.fish`](.config/fish/config.fish)
 - **slk**: `theme = "Tokyo Night True"` via [`.config/slk/themes/tokyo-night-true.toml`](.config/slk/themes/tokyo-night-true.toml)
+- **Wallpaper**: [`wallpapers/gundam-space.jpg`](wallpapers/gundam-space.jpg)
+
+<img src="wallpapers/gundam-space.jpg" width="400" alt="Gundam Space Wallpaper" />
+- **mac appearance settings**: [`docs/mac-appearance-settings.jpg`](docs/mac-appearance-settings.jpg)
+
+<img src="docs/mac-appearance-settings.jpg" width="400" alt="macOS Appearance Settings" />
 
 ---
 
