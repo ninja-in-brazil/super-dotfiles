@@ -80,6 +80,26 @@ You get full Vim muscle-memory ergonomics, fast startup, and tailored workflows 
 
 ---
 
+## TUI Suite
+
+For daily engineering, [`super-dotfiles`](.config/tmuxinator/octopus.yml) pairs `tmuxinator` (`mux octopus` / `tmuxinator start octopus`) with a dedicated suite of keyboard-driven [`octopus-harness`](https://github.com/orgs/octopus-harness/repositories?type=all) TUIs backed by local-first servers and Web UIs—keeping tasks, notes, persistent AI memory, and prompt engineering inside one zero-latency modal workspace:
+
+| TUI | Server / Web UI | `octopus.yml` Window | Productivity Role |
+| :--- | :--- | :--- | :--- |
+| **[`doer-tui`](https://github.com/octopus-harness/doer-tui)** | **[`doer`](https://github.com/octopus-harness/doer)** | `prod` | Distraction-free todoing and checklist workbench. |
+| **[`noteking-tui`](https://github.com/octopus-harness/noteking-tui)** | **[`noteking`](https://github.com/octopus-harness/noteking)** | `prod` | Markdown note-taking studio and project scratchpad workbench. |
+| **[`memorable-tui`](https://github.com/octopus-harness/memorable-tui)** | **[`memorable`](https://github.com/octopus-harness/memorable)** | `dev` | Local-first persistent AI context and memory management studio. |
+| **[`devbook-tui`](https://github.com/octopus-harness/devbook-tui)** | **[`devbook`](https://github.com/octopus-harness/devbook)** | `dev` | Prompt engineering workbench for organizing, previewing, and testing prompt templates. |
+
+Alongside the `prod` and `dev` TUI pairs, [`.config/tmuxinator/octopus.yml`](.config/tmuxinator/octopus.yml) orchestrates the rest of the workspace:
+- **`s`** *(startup)*: [`slk`](https://github.com/slk-cli/slk) for native terminal Slack.
+- **`com`**: [`octo-com`](https://github.com/octopus-harness/octo-com) (`com`) and [`octo-work`](https://github.com/octopus-harness/octo-work) (`work`) for reusable runbooks and workspace isolation.
+- **`ai`**: `opencode` for interactive AI coding sessions.
+- **`octopus`**: [`octopus`](https://github.com/octopus-harness/octopus) (`octo`) harness.
+- **`cli`**: `la` (`lsd -al`) shell window.
+
+---
+
 ## Everything in Tokyo Night
 
 A workspace you live in all day should look sharp. Every layer of the stack is unified under **Tokyo Night** so your eyes never fight mismatched palettes:
@@ -247,6 +267,7 @@ Neovim (`nvim`) is managed externally via [**`leouofa/nvim-custom`**](https://gi
 - [`.hammerspoon/init.lua`](.hammerspoon/init.lua) — Hammerspoon configuration for mnemonic app shortcuts and `Ctrl + `` Alacritty toggle
 - [`.config/bat/config`](.config/bat/config) — Bat configuration
 - [`.config/lsd/config.yaml`](.config/lsd/config.yaml) — LSD configuration
+- [`.config/tmuxinator/octopus.yml`](.config/tmuxinator/octopus.yml) — Tmuxinator workspace layout for the TUI Suite (`slk`, `prod`, `dev`, `com`, `ai`, `octopus`, `cli`)
 
 ---
 
