@@ -12,6 +12,7 @@ fi
 # Never add .zshrc.local here (contains secrets).
 FILES=(
   ".config/fish/config.fish"
+  ".config/fish/AGENTS.md"
   "AGENTS.md"
   ".tmux.conf"
   ".config/alacritty/alacritty.toml"
