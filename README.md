@@ -238,7 +238,7 @@ Every layer of the stack shares a unified **Tokyo Night** palette:
 - [`.config/bat/config`](.config/bat/config) — Bat configuration
 - [`.config/lsd/config.yaml`](.config/lsd/config.yaml) & [`.config/lsd/colors.yaml`](.config/lsd/colors.yaml) — LSD configuration and color theme
 - [`.config/hunk/config.toml`](.config/hunk/config.toml) — `hunk` diff viewer configuration
-- [`.config/superfile/`](.config/superfile/) — `superfile` configuration (`config.toml`, `hotkeys.toml`, and `theme/` themes)
+- [`.config/superfile/`](.config/superfile/) — `superfile` configuration (`config.toml`, `hotkeys.toml`, and `theme/` themes); requires setting the config location per the [superfile config path docs](https://superfile.dev/configure/config-file-path/)
 - [`.config/octo-com/config.json`](.config/octo-com/config.json) & [`.config/octo-com/vars.yml`](.config/octo-com/vars.yml) — `octo-com` runbook engine config and variables
 - [`.config/octo-run/config.json`](.config/octo-run/config.json) — `octo-run` configuration
 - [`.config/octo-switch/config.toml`](.config/octo-switch/config.toml) — `octo-switch` pinned apps and Tokyo Night theme
