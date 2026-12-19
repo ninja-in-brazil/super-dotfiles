@@ -135,11 +135,12 @@ For daily engineering, [`.config/tmuxinator/octopus.yml`](.config/tmuxinator/oct
 | **[`noteking-tui`](https://github.com/octopus-harness/noteking-tui)** | **[`noteking`](https://github.com/octopus-harness/noteking)** | `prd` | Markdown note-taking studio and project scratchpad workbench. |
 | **[`memorable-tui`](https://github.com/octopus-harness/memorable-tui)** | **[`memorable`](https://github.com/octopus-harness/memorable)** | `dev` | Local-first persistent AI context and memory management studio. |
 | **[`devbook-tui`](https://github.com/octopus-harness/devbook-tui)** | **[`devbook`](https://github.com/octopus-harness/devbook)** | `dev` | Prompt engineering workbench for organizing, previewing, and testing prompt templates. |
+| **[`macronx-tui`](https://github.com/macron1-automations/macronx-tui)** | **[`macronx`](https://github.com/macron1-automations/macronx)** | `i` | AI workflow automation. |
 
 Remaining windows in [`.config/tmuxinator/octopus.yml`](.config/tmuxinator/octopus.yml):
 - **`d`** *(startup)*: `wtf` dashboard.
 - **`s`**: [`slk`](https://github.com/slk-cli/slk) for native terminal Slack.
-- **`i`**: `macronx-tui` and [`tidemail`](https://github.com/allisonhere/tidemail) for terminal email.
+- **`i`**: [`macronx-tui`](https://github.com/macron1-automations/macronx-tui) for AI workflow automation and [`tidemail`](https://github.com/allisonhere/tidemail) for terminal email.
 - **`com`**: [`octo-com`](https://github.com/octopus-harness/octo-com) (`com`) and [`octo-work`](https://github.com/octopus-harness/octo-work) (`work`) for reusable runbooks and workspace isolation.
 - **`octo`**: [`octopus`](https://github.com/octopus-harness/octopus) (`octo`) harness.
 - **`ai`**: `opencode` for interactive AI coding sessions.
