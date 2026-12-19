@@ -86,6 +86,8 @@ if status is-interactive
     alias cat="bat --paging=never"
     alias la="lsd -al"
     alias find_large_files="du -sh * | sort -hr | head -n 100"
+    alias hd="hunk diff"
+    alias sf="spf"
     alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
     # --- Aliases: Git ---

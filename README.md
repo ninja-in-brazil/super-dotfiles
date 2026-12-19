@@ -29,8 +29,8 @@ Install the core stack via [Homebrew](https://brew.sh/) and Cargo:
 
 - **Terminal & Multiplexer**: [Alacritty](https://alacritty.org/), [tmux](https://github.com/tmux/tmux), [tmuxinator](https://github.com/tmuxinator/tmuxinator)
 - **Shell & Prompt**: [Fish](https://fishshell.com/) (zero plugins), [prmt](https://github.com/3v0k4/prmt), [mise](https://mise.jdx.dev/)
-- **Editor & CLI**: [Neovim (`nvim`)](https://neovim.io/) (via [`leouofa/nvim-custom`](https://github.com/leouofa/nvim-custom)), [fzf](https://github.com/junegunn/fzf), [bat](https://github.com/sharkdp/bat), [lsd](https://github.com/lsd-rs/lsd)
-- **macOS & Comms**: [Hammerspoon](https://www.hammerspoon.org/), [slk](https://github.com/slk-cli/slk)
+- **Editor & CLI**: [Neovim (`nvim`)](https://neovim.io/) (via [`leouofa/nvim-custom`](https://github.com/leouofa/nvim-custom)), [fzf](https://github.com/junegunn/fzf), [bat](https://github.com/sharkdp/bat), [lsd](https://github.com/lsd-rs/lsd), `hunk`, `superfile` (`spf`)
+- **macOS & Comms**: [Hammerspoon](https://www.hammerspoon.org/), [slk](https://github.com/slk-cli/slk), [tidemail](https://github.com/allisonhere/tidemail)
 
 ### 3. Install `super-dotfiles`
 Back up your existing configs to `~/.backups` (with timestamps) and install the repository files:
@@ -113,8 +113,11 @@ Most dev setups accumulate slow abstractions: Electron apps eating gigabytes of 
 | **Terminal** | Heavy, sluggish terminals | **[Alacritty](https://alacritty.org/)** *(Rust)* | GPU-accelerated, `Buttonless`, `SimpleFullscreen`, `history = 0` (scrollback delegated to `tmux`). |
 | **Editor** | Heavy IDE / bloated plugin soup | **[Neovim (`nvim`)](https://neovim.io/) + [`nvim-custom`](https://github.com/leouofa/nvim-custom)** | Lean custom config for fast startup and full Vim ergonomics without plugin-distro overhead. |
 | **Team Chat** | Slack Desktop *(Electron)* | **[`slk`](https://github.com/slk-cli/slk)** *(Rust)* | Native terminal Slack client inside `tmux`—kills Electron memory and CPU bloat. |
+| **Email** | Heavy Mail / Webmail tabs | **[`tidemail`](https://github.com/allisonhere/tidemail)** | Terminal email client inside `tmux`—keeps inbox triage keyboard-driven and bloat-free. |
 | **Shell & Prompt** | Oh-My-Zsh / Antigen / Sheldon | **[Fish](https://fishshell.com/) (zero plugins) + [`prmt`](https://github.com/3v0k4/prmt) + [`mise`](https://mise.jdx.dev/)** | Built-in autosuggestions, syntax highlighting, completions, and vi-mode; sub-ms Rust prompt; polyglot version manager. |
 | **CLI Core** | `cat`, `ls` | **[`bat`](https://github.com/sharkdp/bat), [`lsd`](https://github.com/lsd-rs/lsd)** *(Rust)* | Syntax-highlighted previews and icon-rich directory listings. |
+| **Git Diff** | Raw `git diff` | **`hunk`** (`hd`) | Clean, Tokyo Night-themed terminal diff viewer. |
+| **File Manager** | Finder / GUI file browsers | **`superfile`** (`sf`) | Keyboard-driven terminal file manager with previews and themes. |
 | **Desktop Context** | Floating macOS windows & `Cmd+Tab` | **``Ctrl + ` `` + [tmux](https://github.com/tmux/tmux)** | Modal computer use: one keystroke summons your entire fullscreen workspace. |
 | **App Switcher** | `Cmd+Tab` / Spotlight | **`octo-switch`** | Instant, Tokyo Night-themed app switcher with pinned slots (`Safari`, `Antigravity`, `Mail`). |
 | **Quick Scripts** | Hunting for scripts in terminals | **`octox`** | Global `Ctrl+'` hotkey launcher for Fish scripts with pinned actions (`add-todo`, `add-note`). |
@@ -128,16 +131,18 @@ For daily engineering, [`.config/tmuxinator/octopus.yml`](.config/tmuxinator/oct
 
 | TUI | Server / Web UI | `octopus.yml` Window | Productivity Role |
 | :--- | :--- | :--- | :--- |
-| **[`doer-tui`](https://github.com/octopus-harness/doer-tui)** | **[`doer`](https://github.com/octopus-harness/doer)** | `prod` | Distraction-free todoing and checklist workbench. |
-| **[`noteking-tui`](https://github.com/octopus-harness/noteking-tui)** | **[`noteking`](https://github.com/octopus-harness/noteking)** | `prod` | Markdown note-taking studio and project scratchpad workbench. |
+| **[`doer-tui`](https://github.com/octopus-harness/doer-tui)** | **[`doer`](https://github.com/octopus-harness/doer)** | `prd` | Distraction-free todoing and checklist workbench. |
+| **[`noteking-tui`](https://github.com/octopus-harness/noteking-tui)** | **[`noteking`](https://github.com/octopus-harness/noteking)** | `prd` | Markdown note-taking studio and project scratchpad workbench. |
 | **[`memorable-tui`](https://github.com/octopus-harness/memorable-tui)** | **[`memorable`](https://github.com/octopus-harness/memorable)** | `dev` | Local-first persistent AI context and memory management studio. |
 | **[`devbook-tui`](https://github.com/octopus-harness/devbook-tui)** | **[`devbook`](https://github.com/octopus-harness/devbook)** | `dev` | Prompt engineering workbench for organizing, previewing, and testing prompt templates. |
 
 Remaining windows in [`.config/tmuxinator/octopus.yml`](.config/tmuxinator/octopus.yml):
-- **`s`** *(startup)*: [`slk`](https://github.com/slk-cli/slk) for native terminal Slack.
+- **`d`** *(startup)*: `wtf` dashboard.
+- **`s`**: [`slk`](https://github.com/slk-cli/slk) for native terminal Slack.
+- **`i`**: `macronx-tui` and [`tidemail`](https://github.com/allisonhere/tidemail) for terminal email.
 - **`com`**: [`octo-com`](https://github.com/octopus-harness/octo-com) (`com`) and [`octo-work`](https://github.com/octopus-harness/octo-work) (`work`) for reusable runbooks and workspace isolation.
+- **`octo`**: [`octopus`](https://github.com/octopus-harness/octopus) (`octo`) harness.
 - **`ai`**: `opencode` for interactive AI coding sessions.
-- **`octopus`**: [`octopus`](https://github.com/octopus-harness/octopus) (`octo`) harness.
 - **`cli`**: `la` (`lsd -al`) shell window.
 
 ---
@@ -151,6 +156,8 @@ Every layer of the stack shares a unified **Tokyo Night** palette:
 - **tmux**: Custom status bar, active pane borders, and copy-mode highlights (`#16161e`, `#7aa2f7`, `#9ece6a`, `#3b4261`) in [`.tmux.conf`](.tmux.conf)
 - **fzf**: Matching Tokyo Night hex palette in [`.config/fish/config.fish`](.config/fish/config.fish)
 - **slk**: `theme = "Tokyo Night True"` via [`.config/slk/themes/tokyo-night-true.toml`](.config/slk/themes/tokyo-night-true.toml)
+- **hunk**: `theme = "tokyo-night"` in [`.config/hunk/config.toml`](.config/hunk/config.toml)
+- **superfile**: `tokyonight` theme in [`.config/superfile/theme/tokyonight.toml`](.config/superfile/theme/tokyonight.toml)
 - **octo-switch**: Matching palette in [`.config/octo-switch/config.toml`](.config/octo-switch/config.toml)
 - **macOS Appearance**: Text highlight `#5B778E`, Icon/widget/folder `#7F869B`
 
@@ -178,6 +185,8 @@ Every layer of the stack shares a unified **Tokyo Night** palette:
 | **Files & Tools** | `cat` | `bat --paging=never` |
 | | `la` | `lsd -al` |
 | | `find_large_files` | `du -sh * \| sort -hr \| head -n 100` |
+| | `hd` | `hunk diff` |
+| | `sf` | `spf` |
 | | `tailscale` | `/Applications/Tailscale.app/Contents/MacOS/Tailscale` |
 | **Git** | `gs` | `git status` |
 | | `gco` | `git checkout` |
@@ -227,6 +236,8 @@ Every layer of the stack shares a unified **Tokyo Night** palette:
 - [`.config/slk/themes/tokyo-night-true.toml`](.config/slk/themes/tokyo-night-true.toml) — Slk Tokyo Night True theme
 - [`.config/bat/config`](.config/bat/config) — Bat configuration
 - [`.config/lsd/config.yaml`](.config/lsd/config.yaml) & [`.config/lsd/colors.yaml`](.config/lsd/colors.yaml) — LSD configuration and color theme
+- [`.config/hunk/config.toml`](.config/hunk/config.toml) — `hunk` diff viewer configuration
+- [`.config/superfile/`](.config/superfile/) — `superfile` configuration (`config.toml`, `hotkeys.toml`, and `theme/` themes)
 - [`.config/octo-com/config.json`](.config/octo-com/config.json) & [`.config/octo-com/vars.yml`](.config/octo-com/vars.yml) — `octo-com` runbook engine config and variables
 - [`.config/octo-run/config.json`](.config/octo-run/config.json) — `octo-run` configuration
 - [`.config/octo-switch/config.toml`](.config/octo-switch/config.toml) — `octo-switch` pinned apps and Tokyo Night theme
