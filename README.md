@@ -221,6 +221,59 @@ Every layer of the stack shares a unified **Tokyo Night** palette:
 | `r` | Reload `~/.tmux.conf` |
 | `Ctrl+D` | Detach client |
 
+#### superfile Key Bindings (Vim Preset)
+[`.config/superfile/hotkeys.toml`](.config/superfile/hotkeys.toml) uses superfile's official [vim-like preset](https://superfile.dev/configure/custom-hotkeys/).
+
+**Navigation**
+| Action | Key |
+| :--- | :--- |
+| Down / Up | `j` / `k` |
+| Parent directory | `-` |
+| Confirm / open | `enter` |
+| Page up / down | `pgup` / `pgdown` |
+| Search | `/` |
+
+**File Operations**
+| Action | Key |
+| :--- | :--- |
+| Copy | `y` |
+| Cut | `x` |
+| Paste | `p` |
+| Delete (recycle) | `d` |
+| Permanently delete | `D` |
+| Copy path | `Y` |
+| Copy cwd | `c` |
+
+**Panels & Focus**
+| Action | Key |
+| :--- | :--- |
+| Next / previous panel | `tab` / `shift+tab` |
+| New / close panel | `n` / `q` |
+| Split panel | `N` |
+| Toggle preview | `f` |
+| Focus sidebar | `ctrl+s` |
+| Focus metadata | `ctrl+d` |
+| Focus process bar | `ctrl+p` |
+| Toggle footer | `ctrl+f` |
+
+**Modes & Misc**
+| Action | Key |
+| :--- | :--- |
+| Select mode | `m` (then `J` / `K` extend, `A` select all) |
+| Create file / dir | `a` |
+| Rename | `r` |
+| Open with editor | `e` (file) / `E` (directory) |
+| Command line | `:` |
+| spf prompt | `>` |
+| Help | `?` |
+| Toggle dotfiles | `.` |
+| Pin directory | `P` |
+| Extract / compress | `ctrl+e` / `ctrl+a` |
+| Sort menu / reverse | `o` / `R` |
+| Zoxide | `z` |
+| **Quit** | `ctrl+c` (`esc` only cancels typing) |
+| Quit + cd shell | `Q` |
+
 ### Configuration Files
 
 #### Home & Root Directories
