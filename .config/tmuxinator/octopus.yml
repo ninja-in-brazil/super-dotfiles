@@ -4,11 +4,17 @@ name: octopus
 root: ~/src/octopus
 
 # Specifies (by name or index) which window will be selected on project startup. If not set, the first window is used.
-startup_window: s
+startup_window: d
 
 windows:
+  - d: wtf
   - s: slk
-  - prod:
+  - i: 
+      layout: even-vertical
+      panes:
+        - macronx-tui
+        - tidemail
+  - prd:
       layout: even-vertical
       panes:
         - doer-tui
@@ -23,6 +29,6 @@ windows:
       panes:
         - com
         - work
+  - octo: octo
   - ai: opencode
-  - octopus: octo
   - cli: la
