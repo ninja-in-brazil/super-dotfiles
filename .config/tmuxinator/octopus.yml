@@ -24,11 +24,5 @@ windows:
       panes:
         - memorable-tui
         - devbook-tui
-  - com:
-      layout: even-vertical
-      panes:
-        - com
-        - work
-  - octo: octo
   - ai: opencode
   - cli: la

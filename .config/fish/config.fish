@@ -73,6 +73,7 @@ if status is-interactive
     # --- Aliases: Shell & Config ---
     alias short="cat ~/.config/fish/config.fish"
     alias ae="nvim ~/.config/fish/config.fish"
+    alias ael="nvim ~/.config/fish/config.local.fish"
     alias ar="source ~/.config/fish/config.fish"
     alias rshell="exec fish -l"
     alias cls="clear"
@@ -88,6 +89,7 @@ if status is-interactive
     alias find_large_files="du -sh * | sort -hr | head -n 100"
     alias hd="hunk diff"
     alias sf="spf"
+    alias mcp="mcp-tower"
     alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
     # --- Aliases: Git ---
