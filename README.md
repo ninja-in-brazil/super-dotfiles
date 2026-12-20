@@ -124,6 +124,7 @@ Most dev setups accumulate slow abstractions: Electron apps eating gigabytes of 
 | **Prompt & Runbook Engine** | Heavy prompt SDKs & cloud registries | **[`octo-com`](https://github.com/octopus-harness/octo-com)** *(Rust)* | Zero-bloat Markdown runbook & reusable prompt engine (`com` CLI + `octo-com` TUI) with sub-ms startup. |
 | **Workspace Isolation** | Cluttered branches & browser dashboards | **[`octo-work`](https://github.com/octopus-harness/octo-work)** *(Rust)* | Keyboard-driven 3-pane Ratatui TUI workspace manager for AI agent harnesses and task isolation. |
 | **Runbooks** | Manual multi-step terminal routines | **`octo-run`** | Structured, repeatable runbooks (`~/.runs`) for consistent execution. |
+| **MCP Management** | Bloated, always-on MCP server configs | **[`mcp-tower`](https://github.com/octopus-harness/mcp-tower)** (`mcp`) | Quickly toggle MCP servers on and off to keep the LLM context lean. |
 | **Session Orchestration** | Manually recreating `tmux` layouts | **[`tmuxinator`](https://github.com/tmuxinator/tmuxinator)** | Declarative YAML `tmux` workspaces (`octopus`, `agi`)—launch full multi-window setups in one command. |
 
 ### TUI Suite (`tmuxinator`)
@@ -141,10 +142,12 @@ Remaining windows in [`.config/tmuxinator/octopus.yml`](.config/tmuxinator/octop
 - **`d`** *(startup)*: `wtf` dashboard.
 - **`s`**: [`slk`](https://github.com/slk-cli/slk) for native terminal Slack.
 - **`i`**: [`macronx-tui`](https://github.com/macron1-automations/macronx-tui) for AI workflow automation and [`tidemail`](https://github.com/allisonhere/tidemail) for terminal email.
-- **`com`**: [`octo-com`](https://github.com/octopus-harness/octo-com) (`com`) and [`octo-work`](https://github.com/octopus-harness/octo-work) (`work`) for reusable runbooks and workspace isolation.
-- **`octo`**: [`octopus`](https://github.com/octopus-harness/octopus) (`octo`) harness.
 - **`ai`**: `opencode` for interactive AI coding sessions.
 - **`cli`**: `la` (`lsd -al`) shell window.
+
+Still hooked up, just not started by default in [`.config/tmuxinator/octopus.yml`](.config/tmuxinator/octopus.yml):
+- **`com`**: [`octo-com`](https://github.com/octopus-harness/octo-com) (`com`) and [`octo-work`](https://github.com/octopus-harness/octo-work) (`work`) for reusable runbooks and workspace isolation.
+- **`octo`**: [`octopus`](https://github.com/octopus-harness/octopus) (`octo`) harness.
 
 ---
 
@@ -179,6 +182,7 @@ Every layer of the stack shares a unified **Tokyo Night** palette:
 | :--- | :--- | :--- |
 | **Shell & Config** | `short` | `cat ~/.config/fish/config.fish` |
 | | `ae` | `nvim ~/.config/fish/config.fish` |
+| | `ael` | `nvim ~/.config/fish/config.local.fish` |
 | | `ar` | `source ~/.config/fish/config.fish` |
 | | `rshell` | `exec fish -l` |
 | | `cls` | `clear` |
@@ -188,6 +192,7 @@ Every layer of the stack shares a unified **Tokyo Night** palette:
 | | `find_large_files` | `du -sh * \| sort -hr \| head -n 100` |
 | | `hd` | `hunk diff` |
 | | `sf` | `spf` |
+| | `mcp` | `mcp-tower` |
 | | `tailscale` | `/Applications/Tailscale.app/Contents/MacOS/Tailscale` |
 | **Git** | `gs` | `git status` |
 | | `gco` | `git checkout` |
